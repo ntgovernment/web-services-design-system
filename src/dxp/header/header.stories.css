@@ -1,0 +1,185 @@
+.ntg-homepage-story {
+  background: var(--clr-bg-dark);
+  color: var(--clr-text-inverse);
+  font-family: var(--type-font-family-default);
+}
+
+.ntg-homepage-story .ntg-header {
+  max-width: 1312px;
+}
+
+.ntg-homepage-story .ntg-header__bar {
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.ntg-homepage-story__hero {
+  background: var(--clr-bg-dark);
+  min-height: 592px;
+  position: relative;
+}
+
+.ntg-homepage-story__hero::before {
+  background:
+    linear-gradient(90deg, var(--clr-bg-dark), transparent 35%),
+    url("./previews/mocks/homepage-reference.jpg") center / cover no-repeat;
+  content: "";
+  inset: 0 0 0 auto;
+  position: absolute;
+  width: min(60%, 760px);
+}
+
+.ntg-homepage-story__content {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1312px;
+  padding: 52px 16px 72px;
+  position: relative;
+}
+
+.ntg-homepage-story__content h1 {
+  color: inherit;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 0.96;
+  margin: 0;
+  max-width: 560px;
+}
+
+.ntg-homepage-story__content p {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 18px 0 0;
+}
+
+.ntg-homepage-story__search {
+  background: var(--clr-bg-default);
+  box-sizing: border-box;
+  display: flex;
+  height: 70px;
+  margin-top: 44px;
+  max-width: 614px;
+  padding: 4px;
+}
+
+.ntg-homepage-story__search input {
+  background: var(--clr-bg-default);
+  border: 0;
+  color: var(--clr-text-default);
+  flex: 1;
+  font: inherit;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.ntg-homepage-story__search:focus-within {
+  outline: 4px solid var(--clr-focus-focus);
+}
+
+.ntg-homepage-story__search input:focus:not([disabled]),
+.ntg-homepage-story__search button:focus:not([disabled]) {
+  outline: none;
+}
+
+.ntg-homepage-story__search button {
+  align-items: center;
+  background: var(--clr-action-primary);
+  border: 0;
+  color: var(--clr-text-inverse);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.ntg-homepage-story__search button:hover,
+.ntg-homepage-story__search button:focus-visible {
+  background: var(--clr-action-hover);
+}
+
+.ntg-homepage-story__popular {
+  margin-top: 60px;
+}
+
+.ntg-homepage-story__popular h2 {
+  color: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+
+.ntg-homepage-story__popular ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  max-width: 900px;
+  padding: 0;
+}
+
+.ntg-homepage-story__popular a {
+  background: rgb(255 255 255 / 12%);
+  color: var(--clr-text-inverse);
+  display: block;
+  font-size: 16px;
+  line-height: 1.25;
+  padding: 8px;
+  text-decoration: none;
+}
+
+.ntg-homepage-story__popular a:hover,
+.ntg-homepage-story__popular a:focus-visible {
+  background: rgb(255 255 255 / 25%);
+  color: var(--clr-text-inverse);
+  text-decoration: underline;
+}
+
+@media (--mq-desktop-lg) {
+  .ntg-homepage-story .ntg-header__actions > .ntg-header__search {
+    display: none;
+  }
+
+  .ntg-homepage-story .ntg-header__logo-text {
+    font-size: 28px;
+    font-weight: 400;
+  }
+
+  .ntg-homepage-story .ntg-header__nav-link {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .ntg-homepage-story .ntg-header__nav-link[href="https://nt.gov.au/services"]::after {
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='1' y='1' width='14' height='14' rx='1'/%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E");
+    content: "";
+    height: 16px;
+    margin-left: 4px;
+    width: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ntg-homepage-story__hero {
+    min-height: 0;
+  }
+
+  .ntg-homepage-story__hero::before {
+    opacity: 0.3;
+  }
+
+  .ntg-homepage-story__content {
+    padding-block: 40px;
+  }
+
+  .ntg-homepage-story__search {
+    margin-top: 32px;
+  }
+
+  .ntg-homepage-story__popular {
+    margin-top: 40px;
+  }
+}
