@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){let t={"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#039;`};return String(e??``).replace(/[&<>"']/g,e=>t[e])}function n(e){let t=String(e??``);return/^(javascript|data|vbscript):/i.test(t.trim())?`#invalid-protocol`:encodeURI(t)}function r(){return(r=e((()=>{})))()}export{n,r,t};

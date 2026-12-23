@@ -1,0 +1,20 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./component.helper-BpGNd_RF.js";import{n,t as r}from"./squizStoryRenderer-B_0Y5mCz.js";import{n as i,t as a}from"./squizInfo.mock-BSkXIREW.js";var o,s,c;function l(){return(l=e((()=>{o=`matrix-asset://ntg/9001`,s={modifiers:[`fullwidth background`]},c={asset:o,componentCustomisation:s}})))()}var u,d,f;function p(){return(p=e((()=>{u=`matrix-asset://ntg/9002`,d={modifiers:[`fullwidth background`]},f={asset:u,componentCustomisation:d}})))()}var m,h;function g(){return(g=e((()=>{m={id:`9001`,type:`bodycopy`,type_name:`Bodycopy`,version:`1.0.0`,name:`Page Contents`,short_name:`Page Contents`,status:{id:2,code:`under_construction`,name:`Under Construction`},created:{date:`2026-01-05T09:00:00Z`,user_id:`1`},updated:{date:`2026-01-05T09:00:00Z`,user_id:`1`},published:{date:null,user_id:null},urls:[],url:`https://example.com/some-standard-page`,attributes:{name:`Page Contents`},metadata:null,contents:`<h2>Placeholder nested heading</h2><p>Placeholder nested paragraph text, standing in for whatever WYSIWYG body content the picked asset actually holds.</p><ul><li>Placeholder list item one</li><li>Placeholder list item two</li></ul><p>A second placeholder paragraph with a <a href="#">placeholder link</a> inside it.</p>`,additional:{},child_count:0},h={ok:!0,data:m}})))()}var _,v;function y(){return(y=e((()=>{_={id:`9002`,type:`bodycopy`,type_name:`Bodycopy`,version:`1.0.0`,name:`Page Contents`,short_name:`Page Contents`,status:{id:2,code:`under_construction`,name:`Under Construction`},created:{date:`2026-01-05T09:00:00Z`,user_id:`1`},updated:{date:`2026-01-05T09:00:00Z`,user_id:`1`},published:{date:null,user_id:null},urls:[],url:`https://example.com/some-standard-page`,attributes:{name:`Page Contents`},metadata:null,contents:`<div data-nested-content style="background:red"><h2>Placeholder nested heading</h2><p>Placeholder nested paragraph text, standing in for whatever WYSIWYG body content the picked asset actually holds.</p><ul><li>Placeholder list item one</li><li>Placeholder list item two</li></ul><p>A second placeholder paragraph with a <a href="#">placeholder link</a> inside it.</p></div><p>You could also mix with normal content</p><div data-nested-content style="background:blue">Hello</p>`,additional:{},child_count:0},v={ok:!0,data:_}})))()}var b,x;function S(){return(S=e((()=>{b=(e,t=`log`)=>`<script>console['${t}'](JSON.parse('${JSON.stringify(e)}'));<\/script>`,x={async main(e={},n={}){let{asset:r=``}=e,i;try{let t=await n.fns.resolveUri(r);if(!(i=t?.data?.contents??t?.contents))throw Error(`no contents`,{cause:e})}catch(t){return b({err:t,input:e},`error`)}return`
+<div ${t(`content-nester`,e)}>
+  ${i}
+</div>`}}})))()}var C,w,T,E,D,O;function k(){return(k=e((()=>{r(),a(),l(),p(),g(),y(),S(),console.log({_9001:h,_9002:v}),C=n(x.main),w=i({mock:{resolveUri:e=>e.includes(`9001`)?h:e.includes(`9002`)?v:null}}),T={title:`dxp components/Content Nester`},E={render(){return C(c,w)}},D={render(){return C(f,w)}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+  render() {
+    return squiz(previewData, mockInfo);
+  }
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  render() {
+    return squiz(previewDataWithFullWidth, mockInfo);
+  }
+}`,...D.parameters?.docs?.source}}},O=[`Default`,`WithFullWidthContent`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+  render() {
+    return squiz(previewData, mockInfo);
+  }
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  render() {
+    return squiz(previewDataWithFullWidth, mockInfo);
+  }
+}`,...D.parameters?.docs?.source}}}})))()}k();export{E as Default,D as WithFullWidthContent,O as __namedExportsOrder,T as default};

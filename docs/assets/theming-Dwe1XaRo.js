@@ -1,0 +1,1 @@
+import"./react-D_lY8FQD.js";import{_ as e,c as t}from"./theming-CYZ_Pfle.js";t();export{e as color};
