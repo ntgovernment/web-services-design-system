@@ -18,10 +18,10 @@ The small set of required former Squiz Factory utilities lives in
 
 - Figma design tokens are supplied manually as
   [`src/figma.tokens.json`](../src/figma.tokens.json), rather than injected
-  from another repository. Compile them into `dist/ds-tokens.css`.
+  from another repository. Compile them into `dist/css/ds-tokens.css`.
 - Deliver the component styles and browser JavaScript as the minified
-  `dist/index.css` and `dist/index.js`, not as per-component folders in
-  `dist`. Keep `dist` trackable by Git.
+  `dist/css/index.css` and `dist/js/index.js`, not as per-component folders
+  in `dist`. Keep `dist` trackable by Git.
 - Retain a Squiz DXP CLI workflow for component development and deployment.
   DXP deployment packages are built separately from the public asset bundles.
 - Provide Storybook based on the original project's component stories and

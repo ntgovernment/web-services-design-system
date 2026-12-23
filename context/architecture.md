@@ -17,7 +17,7 @@
 
 `npm run build` uses [`build-assets.mjs`](../scripts/build-assets.mjs) and
 [`build-tokens.mjs`](../scripts/build-tokens.mjs) to produce the minified
-`dist/index.css`, `dist/index.js`, and `dist/ds-tokens.css`. SVGs used by the
+`dist/css/index.css`, `dist/js/index.js`, and `dist/css/ds-tokens.css`. SVGs used by the
 component CSS are embedded, and shared custom media queries are resolved.
 These are the public, Git-trackable asset outputs; do not put DXP deployment
 folders or Storybook's static site in `dist`.

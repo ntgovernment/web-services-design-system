@@ -1,7 +1,7 @@
 import { html } from "lit";
 import React from "react";
 import { Title, Description, Stories } from "@storybook/addon-docs/blocks";
-import "../dist/ds-tokens.css";
+import "../dist/css/ds-tokens.css";
 import "./preview.css";
 import "../src/dxp/entry.js";
 

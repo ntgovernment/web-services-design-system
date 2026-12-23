@@ -19,9 +19,9 @@ npm run build
 
 The build produces three minified files in `dist`:
 
-- `ds-tokens.css`: CSS variables compiled from `src/figma.tokens.json`.
-- `index.css`: shared and component styles, including embedded SVG assets.
-- `index.js`: component browser-side JavaScript.
+- `dist/css/ds-tokens.css`: CSS variables compiled from `src/figma.tokens.json`.
+- `dist/css/index.css`: shared and component styles, including embedded SVG assets.
+- `dist/js/index.js`: component browser-side JavaScript.
 
 Load `ds-tokens.css` before `index.css`, then load `index.js` on the page.
 After the page content is present, call `window.__ntgds__.run()` to initialize

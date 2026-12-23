@@ -6,9 +6,11 @@ import { transform } from "esbuild";
 
 test("asset build produces only the requested minified bundles", async () => {
   const dist = new URL("../dist/", import.meta.url);
-  assert.deepEqual((await readdir(dist)).sort(), ["ds-tokens.css", "index.css", "index.js"]);
-  const css = await readFile(new URL("index.css", dist), "utf8");
-  const js = await readFile(new URL("index.js", dist), "utf8");
+  assert.deepEqual((await readdir(dist)).sort(), ["css", "js"]);
+  assert.deepEqual((await readdir(new URL("css/", dist))).sort(), ["ds-tokens.css", "index.css"]);
+  assert.deepEqual(await readdir(new URL("js/", dist)), ["index.js"]);
+  const css = await readFile(new URL("css/index.css", dist), "utf8");
+  const js = await readFile(new URL("js/index.js", dist), "utf8");
   assert.match(css, /\.accordion/);
   assert.match(css, /\.button/);
   assert.match(css, /\.ds-grid/);
@@ -28,7 +30,7 @@ test("asset build produces only the requested minified bundles", async () => {
 
 test("Figma tokens compile into theme, responsive, grid and shadow variables", async () => {
   const source = JSON.parse(await readFile(new URL("../src/figma.tokens.json", import.meta.url), "utf8"));
-  const css = postcss.parse(await readFile(new URL("../dist/ds-tokens.css", import.meta.url), "utf8"));
+  const css = postcss.parse(await readFile(new URL("../dist/css/ds-tokens.css", import.meta.url), "utf8"));
   const rules = [];
   css.walkRules((rule) => rules.push(rule));
   const declarations = (rule) => Object.fromEntries(rule.nodes.map((node) => [node.prop, node.value]));
