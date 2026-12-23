@@ -34,7 +34,8 @@
 
 - Edit source files, not generated bundles or DXP deployment packages.
   Rebuild `dist` when an asset or token change affects it; keep the requested
-  three-file output shape and do not ignore `dist` in Git.
+  three-file output shape under `dist/css` and `dist/js`, and do not ignore
+  `dist` in Git.
 - Add focused tests for introduced or fixed behavior. Check both theme
   variants, responsive tokens, component interaction, or DXP packaging when
   relevant to the change.

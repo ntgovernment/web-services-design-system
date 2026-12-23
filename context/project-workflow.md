@@ -11,8 +11,8 @@ npm run build
 ```
 
 Replace `src/figma.tokens.json` with the manually supplied Figma export when
-tokens change, then rebuild. Inspect `dist/ds-tokens.css`, `dist/index.css`,
-and `dist/index.js`; no per-component folders belong in `dist`. The output
+tokens change, then rebuild. Inspect `dist/css/ds-tokens.css`, `dist/css/index.css`,
+and `dist/js/index.js`; no per-component folders belong in `dist`. The output
 is intended to remain visible to Git.
 
 ## DXP components

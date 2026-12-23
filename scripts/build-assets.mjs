@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, transform } from "esbuild";
@@ -29,10 +29,16 @@ const processed = await postcss([customMedia()]).process(`${media}\n${css.text}`
 const minifiedCss = await transform(processed.css, { loader: "css", minify: true, legalComments: "none" });
 const tokens = await buildTokens(path.join(root, "src", "figma.tokens.json"));
 const minifiedTokens = await transform(tokens, { loader: "css", minify: true, legalComments: "none" });
-await mkdir(dist, { recursive: true });
 await Promise.all([
-  writeFile(path.join(dist, "index.js"), js.contents),
-  writeFile(path.join(dist, "index.css"), minifiedCss.code),
-  writeFile(path.join(dist, "ds-tokens.css"), minifiedTokens.code),
+  mkdir(path.join(dist, "css"), { recursive: true }),
+  mkdir(path.join(dist, "js"), { recursive: true }),
 ]);
-console.log("Built dist/index.css, dist/index.js and dist/ds-tokens.css");
+await Promise.all([
+  writeFile(path.join(dist, "js", "index.js"), js.contents),
+  writeFile(path.join(dist, "css", "index.css"), minifiedCss.code),
+  writeFile(path.join(dist, "css", "ds-tokens.css"), minifiedTokens.code),
+]);
+await Promise.all(["index.js", "index.css", "ds-tokens.css"].map((file) =>
+  rm(path.join(dist, file), { force: true }),
+));
+console.log("Built dist/css/index.css, dist/css/ds-tokens.css and dist/js/index.js");
