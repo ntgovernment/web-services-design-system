@@ -1,0 +1,87 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "search-field",
+  "displayName": "Search Field",
+  "description": "Search input with primary and secondary visual variants, explicit interaction states, leading search icon, and optional clear control.",
+  "icon": {
+    "id": "search",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.7",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Visible label rendered above the input control.",
+            "default": "Search"
+          },
+          "placeholder": {
+            "type": "string",
+            "title": "Placeholder",
+            "description": "Placeholder prompt shown when no value exists.",
+            "default": "Search"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value",
+            "description": "Current input value.",
+            "default": ""
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "Visual style variant for the search field.",
+            "enum": [
+              "primary",
+              "secondary"
+            ],
+            "default": "primary"
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Visual state for preview and testing.",
+            "enum": [
+              "default",
+              "hover",
+              "focus",
+              "populated"
+            ],
+            "default": "default"
+          },
+          "showClear": {
+            "type": "boolean",
+            "title": "Show clear control",
+            "description": "Show clear action when value exists.",
+            "default": true
+          },
+          "searchIconLabel": {
+            "type": "string",
+            "title": "Search icon accessible label",
+            "description": "Accessible name for the search action.",
+            "default": "Search"
+          }
+        },
+        "required": [
+          "label",
+          "placeholder"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

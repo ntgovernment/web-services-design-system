@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "title": "What is the NTG Design System?",
+      "content": "<p>The NTG Design System is a comprehensive collection of reusable components, design tokens, and guidelines that help teams build consistent and accessible user interfaces.</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "How do I get started?",
+      "content": "<p>To get started, install the design system package using npm or yarn, then import the components you need into your application.</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Is it accessible?",
+      "content": "<p>Yes! All components are built with accessibility in mind, following WCAG 2.1 AA guidelines. This includes proper ARIA attributes, keyboard navigation, and focus management.</p>",
+      "publishItem": "Yes"
+    }
+  ]
+}

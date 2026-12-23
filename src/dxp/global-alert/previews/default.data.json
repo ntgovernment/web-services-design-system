@@ -1,0 +1,44 @@
+{
+    "alerts": [
+        {
+            "alertType": "Critical",
+            "message": "<h2>Global alert title</h2> <p>This alert provides important information for users. Please read this to understand how this may affect you. This might also contain a relevant actions to provide user with or just have <a href=\"#\">Links in the message</a>.</p>",
+            "actions": [{
+                "text": "More information",
+                "url": "#"
+            }],
+            "dismissible": "No"
+        },
+        {
+            "alertType": "Warning",
+            "message": "<h2>Global alert title</h2> <p>This alert provides important information for users. Please read this to understand how this may affect you. This might also contain a relevant actions to provide user with or just have <a href=\"#\">Links in the message</a>.</p>",
+            "actions": [{
+                "text": "More information",
+                "url": "#"
+            }],
+            "dismissible": "Session: until new browser restarts"
+        },
+        {
+            "alertType": "Info",
+            "message": "<h2>Global alert title</h2> <p>This alert provides important information for users. Please read this to understand how this may affect you. This might also contain a relevant actions to provide user with or just have <a href=\"#\">Links in the message</a>.</p>",
+            "actions": [{
+                "text": "More information",
+                "url": "#"
+            },
+            {
+                "text": "More information",
+                "url": "#"
+            }],
+            "dismissible": "Session: until new browser restarts"
+        },
+        {
+            "alertType": "Info-alt",
+            "message": "<h2>Global alert title</h2> <p>This alert provides important information for users. Please read this to understand how this may affect you. This might also contain a relevant actions to provide user with or just have <a href=\"#\">Links in the message</a>.</p>",
+            "actions": [{
+                "text": "More information",
+                "url": "#"
+            }],
+            "dismissible": "Local: semi-permanent, until user clears data"
+        }
+    ]
+}

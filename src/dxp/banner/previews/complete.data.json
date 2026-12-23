@@ -1,0 +1,21 @@
+{
+  "variant": "primary",
+  "title": "Northern Territory Government Services and Information Portal",
+  "description": "Access comprehensive information about Northern Territory Government services, programs, and initiatives. Whether you're a resident, business owner, or visitor, find everything you need to interact with government services online.",
+  "cta": { "text": "Get started with services", "url": "#" },
+  "ctaVariant": "secondary",
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Driver's license renewal and applications", "url": "#" },
+    { "text": "Business registration and licensing", "url": "#" },
+    { "text": "Property and land information services", "url": "#" },
+    { "text": "Health and community programs", "url": "#" },
+    { "text": "Education and training resources", "url": "#" }
+  ],
+  "breadcrumbs": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Services portal", "isCurrent": true }
+  ],
+  "visibilityOptions": { "showDecorative": true }
+}

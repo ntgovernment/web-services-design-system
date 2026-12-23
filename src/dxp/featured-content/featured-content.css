@@ -1,0 +1,92 @@
+[data-component="featured-content"] {
+  background: var(--clr-bg-default);
+  border-radius: var(--radii-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xl);
+  overflow: hidden;
+}
+
+[data-component="featured-content"][data-background='Gray'] {
+  background: var(--clr-bg-shade);
+}
+
+[data-component="featured-content"][data-border='true'] {
+  border: var(--border-width-md) solid var(--clr-border-subtle);
+}
+
+.featured-content__media,
+.featured-content__text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.featured-content__media {
+  display: flex;
+}
+
+.featured-content__image {
+  aspect-ratio: 16 / 9;
+  display: block;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  width: 100%;
+}
+
+.featured-content__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  justify-content: center;
+  padding: var(--sp-2xl);
+}
+
+.featured-content__title {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h3-size);
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-lh);
+  margin: 0;
+}
+
+.featured-content__body {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+}
+
+.featured-content__body p {
+  margin: 0 0 var(--sp-md) 0;
+}
+
+.featured-content__body p:last-child {
+  margin-bottom: 0;
+}
+
+.featured-content__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+}
+
+/* Position preference is only meaningful side-by-side; stack on narrow
+   viewports regardless of the configured image position. */
+@media (--mq-tablet) {
+  [data-component="featured-content"],
+  [data-component="featured-content"][data-position='Right'] {
+    flex-direction: row;
+  }
+
+  [data-component="featured-content"][data-position='Right'] {
+    flex-direction: row-reverse;
+  }
+
+  .featured-content__image {
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+}

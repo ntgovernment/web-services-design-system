@@ -1,0 +1,44 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "callout",
+  "displayName": "Callout",
+  "description": "A callout box with a left accent border, for highlighting tips, notes, and important content.",
+  "icon": {
+    "id": "info",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.13",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "FormattedText",
+            "title": "Body",
+            "description": "Callout body content.",
+            "default": "Callout content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac nunc neque. Praesent posuere lobortis purus, ac laoreet est volutpat in.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

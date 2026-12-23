@@ -1,0 +1,94 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "footer",
+  "displayName": "Footer",
+  "description": "Footer component.",
+  "type": "edge",
+  "version": "0.1.21",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "menus": {
+            "type": "array",
+            "title": "Menus",
+            "description": "Distinct menu groups",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "menuTitle": {
+                  "type": "string",
+                  "title": "Menu Title"
+                },
+                "menuType": {
+                  "type": "string",
+                  "title": "Menu Type",
+                  "default": "bullet",
+                  "enum": [
+                    "bullet",
+                    "icon",
+                    "none"
+                  ]
+                },
+                "menuItems": {
+                  "type": "array",
+                  "title": "Menu Items",
+                  "items": {
+                    "title": "Link",
+                    "description": "Select a Matrix page or data record.",
+                    "type": "SquizLink",
+                    "matrixAssetTypes": [
+                      "pageStandard",
+                      "pageContent",
+                      "dataRecord",
+                      "link",
+                      "redirectPage"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "ancillary": {
+            "type": "array",
+            "title": "Ancillary",
+            "description": "Ancillary footer items",
+            "items": {
+              "title": "Link",
+              "description": "Select a Matrix page or data record.",
+              "type": "SquizLink",
+              "matrixAssetTypes": [
+                "pageStandard",
+                "pageContent",
+                "dataRecord",
+                "link",
+                "redirectPage"
+              ]
+            }
+          },
+          "finalText": {
+            "type": "string",
+            "title": "Final Text",
+            "description": "Final Text",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        }
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

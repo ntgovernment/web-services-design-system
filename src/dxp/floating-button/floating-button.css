@@ -1,0 +1,36 @@
+[data-component="floating-button"] {
+  --cc-position: fixed;
+  --cc-z-index: 40;
+  /* No z-index token exists in the token set; kept low but above typical page content */
+
+  position: var(--cc-position);
+  z-index: var(--cc-z-index);
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  max-width: none;
+  background: var(--clr-bg-default);
+  box-shadow: var(--shadow-lg);
+}
+
+.floating-button__container {
+  display: flex;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1rem 1.5rem;
+}
+
+.floating-button__button-wrapper {
+  display: flex;
+}
+
+/* Display the bar inside its content container in the Matrix editing interface. */
+.bct-wrapper [data-component="floating-button"] {
+  --cc-position: static;
+  position: static;
+}
+
+/* Sizing/layout for .floating-button__icon (an empty Font Awesome <i>) is
+   inherited from the shared .button primitive's own `i:empty` rule
+   (src/css-components/buttons/buttons.css) -- no component-specific CSS
+   needed. */

@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "title": "Design Principles",
+      "content": "<p>Our design principles emphasize clarity, consistency, and accessibility. Every decision we make is guided by these core values.</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Component Library",
+      "content": "<p>The component library includes buttons, forms, navigation elements, and more. All components are fully customizable through design tokens.</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Design Tokens",
+      "content": "<p>Design tokens are the design decisions that define the visual characteristics of your design system, such as colors, spacing, and typography.</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Documentation",
+      "content": "<p>Comprehensive documentation is available for each component, including usage examples, API references, and accessibility guidelines.</p>",
+      "publishItem": "Yes"
+    }
+  ],
+  "showToggleAll": true
+}

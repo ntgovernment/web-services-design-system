@@ -1,0 +1,16 @@
+{
+  "listMode": "Document",
+  "topicSource": "matrix-asset://ntg/5001",
+  "linkSources": [
+    "matrix-asset://ntg/5201",
+    "matrix-asset://ntg/5202",
+    "matrix-asset://ntg/5201",
+    "matrix-asset://ntg/5202",
+    "matrix-asset://ntg/5201",
+    "matrix-asset://ntg/5202",
+    "matrix-asset://ntg/5201",
+    "matrix-asset://ntg/5202",
+    "matrix-asset://ntg/5201",
+    "matrix-asset://ntg/5202"
+  ]
+}

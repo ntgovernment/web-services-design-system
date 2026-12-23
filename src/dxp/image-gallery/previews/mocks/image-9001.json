@@ -1,0 +1,14 @@
+{
+  "id": "9001",
+  "type": "image",
+  "type_name": "Image",
+  "name": "Sunset over the harbour",
+  "url": "https://picsum.photos/id/1018/1200/800",
+  "urls": ["https://picsum.photos/id/1018/1200/800"],
+  "alt": "Sunset over the harbour",
+  "caption": "Sunset over the harbour, taken from the pier.",
+  "imageVariations": {
+    "original": { "url": "https://picsum.photos/id/1018/1200/800", "width": 1200, "height": 800 },
+    "small": [{ "url": "https://picsum.photos/id/1018/320/240", "width": 320, "height": 240 }]
+  }
+}

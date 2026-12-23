@@ -1,0 +1,44 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "name": "asset-children-picker",
+  "displayName": "Asset Children Picker",
+  "description": "Debug component that fetches the children of a picked folder or parent asset via a Squiz Matrix Asset Listing configured as a JSON feed.",
+  "icon": {
+    "id": "developer_mode",
+    "color": {
+      "type": "enum",
+      "value": "purple"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.11",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "LISTING_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "parentAsset": {
+            "type": "string",
+            "title": "Parent / folder asset",
+            "description": "Pick a folder or parent asset to fetch its children.",
+            "format": "matrix-asset-uri",
+            "default": ""
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

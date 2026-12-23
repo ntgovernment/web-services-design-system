@@ -1,0 +1,99 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "document",
+  "displayName": "Document",
+  "description": "One or more downloadable/viewable document cards -- file-type icon, title link, and format/size metadata, generated from selected assets and/or a picked parent/folder asset.",
+  "icon": {
+    "id": "description",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.3.12",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "title": "Documents",
+            "description": "Select one or more files to link to.",
+            "items": {
+              "type": "string",
+              "format": "matrix-asset-uri"
+            },
+            "matrixAssetTypes": [
+              "file",
+              "pdfFile",
+              "pdf",
+              "docx",
+              "wordDoc",
+              "xlsx",
+              "excelDoc",
+              "pptx",
+              "powerpointDoc"
+            ],
+            "default": []
+          },
+          "parentAsset": {
+            "type": "string",
+            "title": "Parent / folder",
+            "description": "Or select a folder or parent asset to include all of its children as documents.",
+            "format": "matrix-asset-uri",
+            "matrixAssetTypes": [
+              "folder",
+              "pageStandard",
+              "pageContent"
+            ]
+          },
+          "download": {
+            "type": "boolean",
+            "title": "Force download",
+            "description": "Prompts a file download instead of navigation.",
+            "default": false
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "assets"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/4001": {
+      "type": "file",
+      "path": "previews/mocks/document-4001.json"
+    },
+    "matrix-asset://ntg/4002": {
+      "type": "file",
+      "path": "previews/mocks/document-4002.json"
+    },
+    "matrix-asset://ntg/4003": {
+      "type": "file",
+      "path": "previews/mocks/document-4003.json"
+    },
+    "matrix-asset://ntg/4004": {
+      "type": "file",
+      "path": "previews/mocks/document-4004.json"
+    }
+  }
+}

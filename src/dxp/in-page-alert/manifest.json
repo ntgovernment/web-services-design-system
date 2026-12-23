@@ -1,0 +1,70 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "in-page-alert",
+  "displayName": "In-page Alert",
+  "description": "A colour-coded in-page alert for surfacing information, success confirmations, warnings, or errors inline in page content, each variant with a matching icon and left accent border.",
+  "icon": {
+    "id": "notification_important",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.10",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "alertType": {
+            "type": "string",
+            "title": "Alert type",
+            "description": "Visual style of the alert -- selects the accent colour, outline colour, and icon.",
+            "enum": [
+              "Info",
+              "Success",
+              "Warning",
+              "Danger"
+            ],
+            "default": "Info"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Alert heading text, rendered as an h3.",
+            "default": "Information alert",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "message": {
+            "type": "string",
+            "format": "multi-line",
+            "title": "Message",
+            "description": "Alert body text.",
+            "default": "Callout content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac nunc neque. Praesent posuere lobortis purus, ac laoreet est volutpat in.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "alertType",
+          "title",
+          "message"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

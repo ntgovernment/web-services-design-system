@@ -1,0 +1,7 @@
+{
+  "videoUrl": "https://example.com/not-a-video",
+  "includeText": "Yes",
+  "textPosition": "Right",
+  "heading": "Text right",
+  "body": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent at sapien id lectus suscipit scelerisque.</p>"
+}

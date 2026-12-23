@@ -1,0 +1,27 @@
+{
+    "componentCustomisation": {
+        "type": "object",
+        "title": "Customisation",
+        "description": "",
+        "ui:metadata": {
+            "collapsedByDefault": true
+        },
+        "required": [],
+        "properties": {
+            "modifiers": {
+                "type": "array",
+                "title": "Modifiers",
+                "description": "Modifiers can be used together and will have different effects depending on the context.",
+                "default": "",
+                "items": {
+                    "type": "string",
+                    "enum": [
+                        "background: alt",
+                        "fullwidth background",
+                        "spacious"
+                    ]
+                }
+            }
+        }
+    }
+}

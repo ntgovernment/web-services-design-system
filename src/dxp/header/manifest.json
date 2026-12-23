@@ -1,0 +1,252 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "header",
+  "displayName": "Header",
+  "description": "Top site header with configurable logo image/text, editor-selected navigation links, and a search form.",
+  "icon": {
+    "id": "web",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "1.1.15",
+  "mainFunction": "main",
+  "previews": {
+    "nt-gov-au": {
+      "functionData": {
+        "main": {
+          "wrapper": {
+            "path": "previews/wrapper.html"
+          },
+          "inputData": {
+            "type": "file",
+            "path": "previews/nt-gov-au.data.json"
+          }
+        }
+      }
+    },
+    "agency-internet": {
+      "functionData": {
+        "main": {
+          "wrapper": {
+            "path": "previews/wrapper.html"
+          },
+          "inputData": {
+            "type": "file",
+            "path": "previews/agency-internet.data.json"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "Header layout variant for NT.GOV.AU and agency-internet presentations.",
+            "enum": [
+              "nt-gov-au",
+              "agency-internet"
+            ],
+            "default": "nt-gov-au"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "nt-gov-au"
+                  ]
+                }
+              },
+              "required": [
+                "variant"
+              ]
+            },
+            "then": {
+              "properties": {
+                "links": {
+                  "type": "array",
+                  "title": "Header links",
+                  "description": "Navigation links shown between the logo and search field.",
+                  "items": {
+                    "type": "object",
+                    "title": "Header link",
+                    "required": [
+                      "label"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "title": "Link name",
+                        "ui:metadata": {
+                          "inlineEditable": true
+                        }
+                      },
+                      "linkType": {
+                        "type": "string",
+                        "title": "Link type",
+                        "description": "Choose whether this header link uses a Matrix asset or a custom URL.",
+                        "enum": [
+                          "matrix-asset",
+                          "custom-url"
+                        ],
+                        "default": "custom-url"
+                      },
+                      "linkAsset": {
+                        "type": "string",
+                        "title": "Link asset",
+                        "description": "Select the standard/content page asset to link to.",
+                        "format": "matrix-asset-uri",
+                        "matrixAssetTypes": [
+                          "pageStandard",
+                          "pageContent"
+                        ]
+                      },
+                      "customUrl": {
+                        "type": "string",
+                        "title": "Custom URL",
+                        "description": "Enter a custom URL for this header link."
+                      }
+                    }
+                  },
+                  "default": [
+                    {
+                      "label": "Find online services",
+                      "linkType": "custom-url",
+                      "customUrl": "https://nt.gov.au/services"
+                    },
+                    {
+                      "label": "Contacts",
+                      "linkType": "custom-url",
+                      "customUrl": "https://nt.gov.au/contacts"
+                    }
+                  ]
+                }
+              },
+              "required": []
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "agency-internet"
+                  ]
+                }
+              },
+              "required": [
+                "variant"
+              ]
+            },
+            "then": {
+              "properties": {
+                "agencyName": {
+                  "type": "string",
+                  "title": "Agency name",
+                  "description": "Agency name shown for the agency-internet variant.",
+                  "default": ""
+                },
+                "agencyLinkType": {
+                  "type": "string",
+                  "title": "Link type",
+                  "description": "Choose whether the agency name links to a Matrix asset or a custom URL.",
+                  "enum": [
+                    "matrix-asset",
+                    "custom-url"
+                  ],
+                  "default": "custom-url"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "agencyLinkType": {
+                        "enum": [
+                          "matrix-asset"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "agencyLinkType"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "agencyLinkAsset": {
+                        "type": "string",
+                        "title": "Agency asset",
+                        "description": "Select the standard/content page asset to link to.",
+                        "format": "matrix-asset-uri",
+                        "matrixAssetTypes": [
+                          "pageStandard",
+                          "pageContent"
+                        ]
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "agencyLinkType": {
+                        "enum": [
+                          "custom-url"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "agencyLinkType"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "agencyCustomUrl": {
+                        "type": "string",
+                        "title": "Custom URL",
+                        "description": "Enter a custom URL for the agency name link.",
+                        "default": "https://nt.gov.au"
+                      }
+                    },
+                    "required": []
+                  }
+                }
+              ],
+              "required": []
+            }
+          }
+        ],
+        "required": [
+          "variant"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/9001": {
+      "type": "file",
+      "path": "previews/mocks/logo-9001.json"
+    },
+    "matrix-asset://ntg/9002": {
+      "type": "file",
+      "path": "previews/mocks/logo-9002.json"
+    }
+  }
+}

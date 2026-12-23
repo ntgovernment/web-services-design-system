@@ -1,0 +1,43 @@
+@layer reset, base, components, utilities;
+@import "./reset.css";
+@import "./accessibility.css";
+@import "./layout/layout.css";
+@import "./layout/ds-grid.css";
+@import "./buttons/buttons.css" layer(base);
+@import "./links/links.css" layer(base);
+@import "./typography/typography.css" layer(base);
+@import "./forms/forms.css" layer(base);
+@import "./lists/lists.css" layer(base);
+@import "./logos/logos.css" layer(base);
+@import "./utilities/spacing.css";
+@import "./utilities/display.css";
+@import "./utilities/flex.css";
+@import "./utilities/text.css";
+@import "./utilities/sizing.css";
+@import "./utilities/position.css";
+@import "./headers/intranet-header.css" layer(components);
+:root {
+  /* this here temp - new updates to figma vars will resolve this */
+  /* TODO later rename --content-max-width-* to --design-grid-max-width */
+  --content-max-width-xl: 1200px !important;
+  /*  TODO token script to create these symantic grid vars */
+  --design-grid-cols: var(--grids-xs-columns-count);
+  --design-grid-gap: var(--grids-xs-columns-gap);
+
+  @media (--mq-tablet) {
+    --design-grid-cols: var(--grids-sm-columns-count);
+    --design-grid-gap: var(--grids-sm-columns-gap);
+  }
+  @media (--mq-desktop) {
+    --design-grid-cols: var(--grids-md-columns-count);
+    --design-grid-gap: var(--grids-md-columns-gap);
+  }
+  @media (--mq-desktop-lg) {
+    --design-grid-cols: var(--grids-lg-columns-count);
+    --design-grid-gap: var(--grids-lg-columns-gap);
+  }
+  @media (--mq-desktop-xl) {
+    --design-grid-cols: var(--grids-xl-columns-count);
+    --design-grid-gap: var(--grids-xl-columns-gap);
+  }
+}

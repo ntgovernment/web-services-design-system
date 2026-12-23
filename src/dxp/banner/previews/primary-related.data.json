@@ -1,0 +1,15 @@
+{
+  "variant": "primary",
+  "title": "Business and Industry",
+  "description": "Start a business, apply for licenses and permits, and access business support services.",
+  "cta": { "text": "Register your business", "url": "#" },
+  "linksHeading": "Related",
+  "links": [
+    { "text": "Business grants", "url": "#" },
+    { "text": "Trade licenses", "url": "#" },
+    { "text": "Industry regulations", "url": "#" },
+    { "text": "Export assistance", "url": "#" }
+  ],
+  "label": "Home",
+  "href": "/"
+}

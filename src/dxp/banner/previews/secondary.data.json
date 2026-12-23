@@ -1,0 +1,15 @@
+{
+  "variant": "secondary",
+  "title": "Page title",
+  "description": "Optional short description of the page goal",
+  "cta": { "text": "Call to action", "url": "#" },
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Bus timetables and maps", "url": "#" },
+    { "text": "Check your rego", "url": "#" },
+    { "text": "Find a Motor Vehicle Registry (MVR)", "url": "#" },
+    { "text": "Government priorities", "url": "#" }
+  ],
+  "label": "Home",
+  "href": "/"
+}

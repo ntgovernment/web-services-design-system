@@ -1,0 +1,23 @@
+{
+  "variant": "nt-gov-au",
+  "logoLink": {
+    "text": "NT.GOV.AU",
+    "url": "https://nt.gov.au"
+  },
+  "links": [
+    {
+      "label": "Find online services",
+      "link": {
+        "text": "Find online services",
+        "url": "https://nt.gov.au/services"
+      }
+    },
+    {
+      "label": "Contacts",
+      "link": { "text": "Contacts", "url": "https://nt.gov.au/contacts" }
+    }
+  ],
+  "searchPlaceholder": "Search",
+  "searchAction": "/search",
+  "searchQueryParam": "q"
+}

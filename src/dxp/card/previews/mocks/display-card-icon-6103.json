@@ -1,0 +1,22 @@
+{
+  "id": "6103",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Icon card title 3",
+  "short_name": "icon-card-title-3",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/icon-card-title-3",
+  "urls": ["https://example.com/icon-card-title-3"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["books"],
+    "content-cardTitle": ["Icon card title 3"],
+    "content-cardDescription": ["Placeholder description text explaining what this section covers and how to apply it."]
+  },
+  "child_count": 0
+}

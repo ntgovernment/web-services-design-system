@@ -1,0 +1,44 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "name": "content-api-picker",
+  "displayName": "Content API Picker",
+  "description": "Debug component that fetches an asset's children via a Squiz Matrix REST resource acting as an authenticated Content API proxy, instead of an Asset Listing JSON feed.",
+  "icon": {
+    "id": "developer_mode",
+    "color": {
+      "type": "enum",
+      "value": "purple"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.2",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "parentAsset": {
+            "type": "string",
+            "title": "Parent / folder asset",
+            "description": "Pick an asset to fetch its children via the Content API.",
+            "format": "matrix-asset-uri",
+            "default": ""
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "name": "dxp-inspector",
+  "displayName": "DXP Inspector",
+  "description": "Debug component that exposes the current DXP runtime context (ctx, env) and the results of resolveUri, resolveMatrixAssetById, and resolveMatrixAssetByUrl for the current page.",
+  "icon": {
+    "id": "developer_mode",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.33",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "INSPECTOR_ENV",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resolveUriArg": {
+            "type": "string",
+            "title": "resolveUri argument",
+            "description": "Matrix asset URI passed to resolveUri(). Leave empty to skip this call.",
+            "format": "matrix-asset-uri",
+            "default": ""
+          },
+          "rawUriArg": {
+            "type": "string",
+            "title": "Raw resolveUri argument (free text, no Asset Tree)",
+            "description": "Free-text string passed directly to resolveUri(), bypassing the Asset Tree picker -- for testing non-standard matrix-asset-uri values (e.g. a domain/id plus a ':suffix'). Leave empty to skip this call.",
+            "default": ""
+          },
+          "assetIdOverride": {
+            "type": "string",
+            "title": "Asset ID override",
+            "description": "Asset ID for resolveMatrixAssetById. Defaults to ctx.assetId when empty.",
+            "default": ""
+          },
+          "urlOverride": {
+            "type": "string",
+            "title": "URL override",
+            "description": "Public site URL for resolveMatrixAssetByUrl. Defaults to ctx.url when empty (often a DXP preview URL in Page Builder).",
+            "default": ""
+          },
+          "attributes": {
+            "type": "array",
+            "title": "Attribute names",
+            "description": "Optional attribute names to request for resolveMatrixAssetById and resolveMatrixAssetByUrl (e.g. metadata, thumbnail).",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "fetchUrlArg": {
+            "type": "string",
+            "title": "URL to fetch (raw test)",
+            "description": "Public URL to test a plain server-side fetch() against, e.g. to check Cloudflare/bot-protection reachability from this edge runtime. Leave empty to skip.",
+            "default": ""
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

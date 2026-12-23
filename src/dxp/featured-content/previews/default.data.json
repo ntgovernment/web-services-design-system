@@ -1,0 +1,16 @@
+{
+  "image": "matrix-asset://ntg/5001",
+  "imagePosition": "Right",
+  "background": "White",
+  "border": true,
+  "title": "Example event title",
+  "body": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac nunc neque. Praesent posuere lobortis purus, ac laoreet est volutpat in.</p><p>Nulla facilisi. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p>",
+  "primaryButton": {
+    "text": "Read more",
+    "link": { "text": "Read more", "url": "https://example.com/example-event" }
+  },
+  "secondaryButton": {
+    "text": "Register for this event",
+    "link": { "text": "Register for this event", "url": "https://example.com/example-event/register" }
+  }
+}

@@ -1,0 +1,66 @@
+{
+    "menus": [
+        {
+            "menuTitle": "BULLET",
+            "menuItems": [
+                {
+                    "url": "https://google.com",
+                    "text": "google"
+                },
+                {
+                    "assetId": "3",
+                    "url": "http://nt.gov.au",
+                    "text": "asset"
+                }
+            ]
+        },
+        {
+            "menuTitle": "NONE",
+            "menuType": "none",
+            "menuItems": [
+                {
+                    "url": "https://google.com",
+                    "text": "google"
+                },
+                {
+                    "assetId": "3",
+                    "url": "http://nt.gov.au",
+                    "text": "asset"
+                }
+            ]
+        },
+        {
+            "menuTitle": "ICONS",
+            "menuType": "icon",
+            "menuItems": [
+                {
+                    "url": "https://google.com",
+                    "text": "google"
+                },
+                {
+                    "url": "http://facebook.com",
+                    "text": "asset"
+                },
+                {
+                    "url": "http://qld.gov.au",
+                    "text": "other"
+                }
+            ]
+        }
+    ],
+    "ancillary": [
+        {
+            "url": "https://google.com",
+            "text": "google"
+        },
+        {
+            "url": "http://facebook.com",
+            "text": "asset"
+        },
+        {
+            "url": "http://qld.gov.au",
+            "text": "other"
+        }
+    ],
+    "finalText": "hello finalText"
+}

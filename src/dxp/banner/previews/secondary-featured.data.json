@@ -1,0 +1,19 @@
+{
+  "variant": "secondary",
+  "title": "Transport Services",
+  "description": "Access public transport information, vehicle registration, and licensing services.",
+  "cta": { "text": "View all transport services", "url": "#" },
+  "linksHeading": "Featured",
+  "links": [
+    { "text": "Renew your driver's license", "url": "#" },
+    { "text": "Register a vehicle", "url": "#" },
+    { "text": "Road safety information", "url": "#" },
+    { "text": "Public transport timetables", "url": "#" },
+    { "text": "Apply for driving permit", "url": "#" }
+  ],
+  "breadcrumbs": [
+    { "label": "Home", "href": "/" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Transport", "isCurrent": true }
+  ]
+}

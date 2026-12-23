@@ -1,0 +1,150 @@
+[data-component="quick-exit"] {
+  --display: none;
+  --padding-block: var(--sp-md);
+  /**
+  * this will be used to calculate 
+  * --safe-area-top-result externally in layout.css
+  */
+  --safe-area-top-base: var(--padding-block);
+  
+  &.enhanced {
+    --display: flex;
+  }
+  &:not(.enhanced) {
+    --display: flex;
+    animation: 5s qlNotEnhancedAnimatedReveal
+  }
+
+  background: var(--clr-status-warning);
+  display: var(--display);
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--clr-text-inverse);
+  gap: var(--sp-md);
+  padding-top: var(--safe-area-top-result, var(--padding-block));
+  padding-bottom: var(--padding-block);
+  left: 0;
+  width: 100%;
+  /* No z-index token exists in the token set; kept high to stay above typical page headers */
+  z-index: 1100;
+  &::before {
+    box-shadow: var(--shadow-sm);
+  }
+}
+@keyframes qlNotEnhancedAnimatedReveal {
+  0%, 80% {
+    --display: none;
+  }
+}
+.quick-exit__action::before,
+.quick-exit__action::after {
+  /*
+   * Full clickable space matching the component root's own box, which the
+   * shared "fullwidth background" utility (layout.css) already bleeds to
+   * the viewport edges -- this just needs to fill that same (already-
+   * positioned) containing block, not recompute its own bleed. The
+   * previous `left: 50%; margin-left: -50vw; width: 100vw` duplicated that
+   * bleed via raw vw units, which are wider than the visible viewport
+   * whenever a vertical scrollbar is present (a well-known vw/scrollbar-
+   * gutter discrepancy), causing a page-level horizontal scrollbar. `100%`
+   * can never exceed its own containing block, so it carries no such risk.
+   */
+  content: "";
+  position: absolute;
+  display: inline-block;
+  inset: 0;
+  z-index: -1;
+}
+.quick-exit__action::after {
+  pointer-events:none;
+}
+
+[data-component="quick-exit"]:hover {
+  background: oklch(from var(--clr-status-warning) calc(l - 0.025) c h)
+}
+.quick-exit__action:focus::after {
+  outline: var(--border-width-xl) solid var(--clr-focus-focus);
+  outline-offset: calc(var(--border-width-lg) * -4);
+}
+
+.quick-exit__action {
+  align-items: flex-start;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  padding: 0;
+  text-align: left;
+  /* focus state handled by :focus::after */
+  &,
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.quick-exit__heading {
+  font-size: 24px;
+  align-items: center;
+  display: flex;
+  gap: var(--sp-xs);
+}
+
+.quick-exit__icon {
+  align-items: center;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: var(--sp-2xl);
+  justify-content: center;
+  width: var(--sp-2xl);
+  /* No token for icon glyph size; using rem (close to the previous inline
+     SVG's 20px). Box footprint above (--sp-2xl) is unchanged. */
+  font-size: 1.25rem;
+}
+
+.quick-exit__title {
+  color: var(--clr-text-inverse);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-desktop-h5-size);
+  font-weight: var(--type-desktop-h5-weight);
+  letter-spacing: var(--type-desktop-h5-ls);
+  line-height: var(--type-desktop-h5-lh);
+}
+
+.quick-exit__message {
+  color: var(--clr-text-inverse);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-desktop-body-default-bold-size);
+  font-weight: var(--type-desktop-body-default-bold-weight);
+  letter-spacing: var(--type-desktop-body-default-bold-ls);
+  line-height: var(--type-desktop-body-default-bold-lh);
+  margin: 0;
+}
+
+.quick-exit__link {
+  color:currentColor;
+  --link-parent-background: var(--cc-background);
+  /* border: 0;
+  color: var(--clr-text-inverse);
+  cursor: pointer;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-desktop-body-default-size);
+  font-weight: var(--type-desktop-body-default-weight);
+  line-height: var(--type-desktop-body-default-lh);
+  padding: 0;
+  text-decoration: underline; */
+}
+
+.quick-exit__link:hover {
+  text-decoration: none;
+}
+
+@media (--mq-desktop) {
+  [data-component="quick-exit"] {
+    --padding-block: var(--sp-xl);
+  }
+}

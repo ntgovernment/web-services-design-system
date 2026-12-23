@@ -1,0 +1,20 @@
+{
+  "id": "3102",
+  "type": "dataRecord",
+  "type_name": "Data Record",
+  "version": "1.0.0",
+  "name": "Service providers",
+  "short_name": "service-providers",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/grants/providers",
+  "urls": ["https://example.com/grants/providers"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["earth-americas"]
+  },
+  "child_count": 0
+}

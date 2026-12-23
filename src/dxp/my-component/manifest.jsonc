@@ -1,0 +1,46 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "name": "my-component",
+  "displayName": "My Component",
+  "namespace": "this should correct to the one set in squiz-factory config",
+  "description": "A simple text display component with variant support.",
+  "version": "0.1.8",
+  "type": "edge",
+  "mainFunction": "main",
+  "icon": {
+    "id": "agriculture",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "output": {
+        "responseType": "html"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "The main text content to display.",
+            "default": "Hello World!"
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "Visual style variant for the component.",
+            "default": "default"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

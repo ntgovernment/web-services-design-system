@@ -1,0 +1,22 @@
+{
+  "id": "4001",
+  "type": "file",
+  "type_name": "File",
+  "version": "1.0.0",
+  "name": "Annual Report 2025",
+  "short_name": "annual-report-2025",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/files/annual-report-2025.docx",
+  "urls": ["https://example.com/files/annual-report-2025.docx"],
+  "attributes": {
+    "file_size_readable": "182 KB"
+  },
+  "additional": {},
+  "metadata": {
+    "page-description": ["The full annual report, covering performance, budget, and community outcomes for the year."]
+  },
+  "child_count": 0
+}

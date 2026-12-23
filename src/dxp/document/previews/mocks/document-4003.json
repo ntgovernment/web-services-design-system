@@ -1,0 +1,22 @@
+{
+  "id": "4003",
+  "type": "file",
+  "type_name": "File",
+  "version": "1.0.0",
+  "name": "Community Consultation Guidelines",
+  "short_name": "consultation-guidelines",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/files/consultation-guidelines.pdf",
+  "urls": ["https://example.com/files/consultation-guidelines.pdf"],
+  "attributes": {
+    "file_size_readable": "946 KB"
+  },
+  "additional": {},
+  "metadata": {
+    "page-description": ["Guidelines for participating in the community consultation process."]
+  },
+  "child_count": 0
+}

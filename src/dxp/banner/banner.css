@@ -1,0 +1,373 @@
+[data-component="banner"] {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--sp-md);
+  padding-bottom: var(--sp-xl);
+  
+  background: transparent;
+}
+
+.banner--primary {
+  background: var(--clr-bg-dark-alt);
+  color: var(--clr-text-inverse);
+}
+
+.banner--secondary {
+  background: var(--clr-bg-shade);
+  color: var(--clr-text-default);
+}
+
+/*
+ * Decorative background -- the real NTG logo mono mark (see
+ * banner.spec.md assumption 7). Purely ornamental, aria-hidden. Hidden
+ * below the sm breakpoint (matches the reference implementation).
+ */
+.banner__decorative {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.banner__decorative-logo {
+  /* No token for decorative logo geometry -- purely ornamental sizing/position.
+     Sized by height (not width, unlike the reference's differently-shaped and
+     much wider/shorter "Desert Rose" asset) because logo-ntg-mono is nearly
+     square. Bled off the top edge (negative top) rather than fully contained
+     -- per user feedback (screenshot comparison), it should read as a large,
+     partially-cropped background texture, not a small self-contained icon.
+     `right: 20px` (not bled off the right edge) keeps clearance from the
+     rightmost pill-link -- larger/more-negative values overlapped it. */
+  position: absolute;
+  top: -20px;
+  right: 20px;
+  width: auto;
+  height: 340px;
+  /* Additional dampening on top of the SVG's own baked-in opacity=0.5 --
+     the real production site (corrections.nt.gov.au) shows this graphic
+     much fainter than a flat 0.5 read as. */
+  opacity: 0.4;
+}
+
+@media (--mq-desktop) {
+  .banner__decorative {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .banner__decorative {
+    display: none;
+  }
+}
+
+.banner__container {
+  position: relative;
+  z-index: 1;
+  max-width: 1168px;
+  margin: 0 auto;
+}
+
+/* Breadcrumbs */
+.banner__breadcrumbs {
+  margin-bottom: var(--sp-md);
+}
+
+.content-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-xxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xxs);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-lh);
+}
+
+.breadcrumb-item:not(:first-child)::before {
+  content: "\203A"; /* "›" -- decorative separator, not announced as text */
+  opacity: 0.6;
+}
+
+.content-breadcrumbs__link {
+  text-decoration: none;
+}
+
+.content-breadcrumbs__link:hover,
+.content-breadcrumbs__link:focus-visible {
+  text-decoration: underline;
+}
+
+.content-breadcrumbs__link:visited {
+  color: inherit;
+}
+
+.banner--primary .content-breadcrumbs__link {
+  color: var(--clr-link-inverse);
+}
+
+.banner--primary .content-breadcrumbs__link:hover {
+  color: var(--clr-link-inverse-hover);
+}
+
+.banner--secondary .content-breadcrumbs__link {
+  color: var(--clr-link-default);
+}
+
+.banner--secondary .content-breadcrumbs__link:hover {
+  color: var(--clr-link-hover);
+}
+
+.breadcrumb-item.active {
+  font-weight: var(--type-body-sm-bold-weight);
+}
+
+/* Content layout: main grows, links panel is a fixed width, wraps to a
+   stacked column below the lg breakpoint. */
+.banner__content {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-xl);
+  padding-top: var(--sp-md);
+}
+
+.banner__main {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-sm);
+}
+
+.banner__links {
+  /* Reference value is 449px; bumped slightly for headroom -- at exactly
+     449px, "Find a Motor Vehicle Registry (MVR)" + gap + "Government
+     priorities" measured 1-2px over on this content set, tipping the
+     2-per-row pill wrap into 3 rows on sub-pixel font-rendering variance. */
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-md);
+}
+
+/* Secondary variant only: divider between main and links panel. */
+.banner--secondary .banner__main {
+  border-right: none;
+  padding-right: 0;
+}
+
+@media (--mq-desktop) {
+  [data-component="banner"] {
+    padding-top: var(--sp-xl);
+    padding-bottom: var(--sp-3xl);
+  }
+
+  .banner__breadcrumbs {
+    margin-bottom: var(--sp-xl);
+  }
+
+  .banner__content {
+    gap: var(--sp-2xl);
+    padding-top: var(--sp-xl);
+  }
+
+  .banner__main {
+    gap: var(--sp-md);
+  }
+
+  .banner__title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .banner--secondary .banner__main {
+    border-right: var(--border-width-md) solid var(--clr-border-subtle);
+    padding-right: var(--sp-2xl);
+  }
+}
+
+@media (--mq-desktop-lg) {
+  .banner__content {
+    flex-direction: column;
+  }
+
+  .banner__links {
+    width: 100%;
+  }
+}
+
+@media (--mq-desktop-lg) {
+  .banner__content {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .banner__links {
+    width: 465px;
+  }
+}
+
+.banner__title {
+  font-family: var(--type-font-family-default);
+  /* --type-h1-size/-lh are 32px/36px -- the "desktop hero" scale this
+     component actually wants (--type-heading-h1-size -> --type-desktop-h1-size)
+     is referenced but never given a value anywhere in this project's vendored
+     tokens package, so 40px/44px is a literal here: it's the exact value that
+     token chain intends (present, misplaced, in this same package's mobile
+     media-query block for --type-h1-size/-lh). Replace with the proper token
+     once --type-desktop-h1-size is fixed upstream in packages/web-design-system-tokens. */
+  font-size: var(--type-h2-size);
+  font-weight: var(--type-h1-weight);
+  line-height: var(--type-h2-lh);
+  letter-spacing: var(--type-h1-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.banner__description {
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.banner__description-link {
+  text-decoration: underline;
+}
+
+.banner--primary .banner__description-link {
+  color: var(--clr-link-inverse);
+}
+
+.banner--primary .banner__description-link:hover {
+  color: var(--clr-link-inverse-hover);
+}
+
+.banner--secondary .banner__description-link {
+  color: var(--clr-link-default);
+}
+
+.banner--secondary .banner__description-link:hover {
+  color: var(--clr-link-hover);
+}
+
+.banner__cta {
+  display: inline-flex;
+}
+
+/* Two-CTA stack (`cta` + `secondaryCta`, both resolved, no links panel) --
+   each button stretches full width instead of sizing to its own text,
+   matching the reference screenshot's two equal-width stacked download
+   buttons. A lone CTA in the aside keeps the default inline-sized look
+   above, unaffected -- see banner.spec.md assumption 17. */
+.banner__links--cta-stack {
+  align-items: stretch;
+}
+
+.banner__links--cta-stack .banner__cta {
+  display: flex;
+}
+
+.banner__links--cta-stack .banner__cta .button {
+  width: 100%;
+  justify-content: center;
+}
+
+.banner__links-heading {
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h3-size);
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-lh);
+  letter-spacing: var(--type-h3-ls);
+  margin: 0;
+}
+
+.banner__links-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+.banner__links-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-xs);
+}
+
+.banner__link {
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  text-decoration: none;
+  color: var(--clr-link-default);
+}
+
+.banner__link:hover,
+.banner__link:focus-visible {
+  text-decoration: underline;
+  color: var(--clr-link-hover);
+}
+
+.banner__link:visited {
+  color: var(--clr-link-default);
+}
+
+/* Popular/Featured/Related pills on the primary variant -- flat, no
+   border, square corners (radii-none); not the shared .button primitive,
+   which carries a visible border this treatment doesn't use. */
+.banner__pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-xs);
+  background: var(--clr-bg-default);
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  text-decoration: none;
+  border-radius: var(--radii-none);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.banner__pill-link:hover {
+  background: var(--clr-bg-shade);
+}
+
+.banner__pill-link:visited {
+  color: var(--clr-text-default);
+}
+
+/* Focus rings -- a visible outline is kept intentionally (banner.spec.md
+   §8 accessibility contract), not underline-only. */
+.banner__breadcrumbs a:focus-visible,
+.banner__description-link:focus-visible,
+.banner__link:focus-visible,
+.banner__pill-link:focus-visible {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}

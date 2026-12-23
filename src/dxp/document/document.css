@@ -1,0 +1,112 @@
+/* Mobile: one column -- default below. */
+[data-component="document-list"] {
+  display: grid;
+  gap: var(--sp-xl);
+  grid-template-columns: 1fr;
+  @media (--mq-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+  }
+  @media (--mq-desktop) {
+      grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  border-radius: var(--radii-sm);
+}
+
+.document__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-xs);
+}
+
+.document__icon-wrapper {
+  width: var(--sp-3xl);
+  height: var(--sp-3xl);
+  padding: var(--sp-xs);
+  background: var(--clr-bg-shade);
+  border-radius: var(--radii-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.document__icon {
+  width: var(--sp-2xl);
+  height: 26.67px; /* icon-aspect artifact from the reference CSS, not invented here */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-link-default);
+}
+
+.document__icon i {
+  /* Reference uses --type-heading-h4-size, which is only defined inside
+     this project's tokens' own @media(max-width:768px) block (undefined at
+     desktop) -- substituted with the bare, always-defined --type-h4-size. */
+  font-size: var(--type-h4-size);
+}
+
+.document__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xxs);
+  min-width: 0;
+}
+
+.document__title {
+  display: inline-flex;
+  align-items: center;
+  color: var(--clr-link-default);
+  /* Reference uses --type-link-default-bold-*, only defined inside this
+     project's tokens' own mobile media query (undefined at desktop) --
+     substituted with the bare --type-body-default-* + bold weight/lh,
+     which are always defined. */
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-bold-weight);
+  line-height: var(--type-body-default-bold-lh);
+  text-decoration: underline;
+  word-wrap: break-word;
+}
+
+.document__title:hover {
+  color: var(--clr-link-hover);
+}
+
+.document__title:focus,
+.document__title:focus-visible {
+  background: var(--clr-focus-focus);
+  border-bottom: 4px solid var(--clr-border-strong-01);
+  text-decoration: none;
+  outline: none;
+}
+
+.document__title:visited {
+  color: var(--clr-link-visited);
+}
+
+.document__info {
+  color: var(--clr-text-muted);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-lh);
+  word-wrap: break-word;
+}
+
+.document__description {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-lh);
+  margin: 0;
+  word-wrap: break-word;
+}

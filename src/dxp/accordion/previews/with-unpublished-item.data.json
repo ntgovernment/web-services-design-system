@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "title": "Installation",
+      "content": "<p>Install the design system using npm:<br><code>npm install @ntg/design-system</code></p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Configuration (draft, not yet published)",
+      "content": "<p>Import the CSS and components in your application entry point.</p>",
+      "publishItem": "No"
+    },
+    {
+      "title": "Usage",
+      "content": "<p>Start using components by importing them from the package:<br><code>import { Button } from '@ntg/design-system'</code></p>",
+      "publishItem": "Yes"
+    }
+  ]
+}

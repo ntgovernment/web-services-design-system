@@ -1,0 +1,6 @@
+{
+  "asset": "matrix-asset://ntg/9002",
+  "componentCustomisation": {
+    "modifiers": ["fullwidth background"]
+  }
+}

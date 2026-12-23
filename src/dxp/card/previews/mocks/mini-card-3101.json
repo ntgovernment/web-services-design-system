@@ -1,0 +1,20 @@
+{
+  "id": "3101",
+  "type": "dataRecord",
+  "type_name": "Data Record",
+  "version": "1.0.0",
+  "name": "Grant applicants",
+  "short_name": "grant-applicants",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/grants/applicants",
+  "urls": ["https://example.com/grants/applicants"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["briefcase"]
+  },
+  "child_count": 0
+}

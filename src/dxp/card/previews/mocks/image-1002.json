@@ -1,0 +1,18 @@
+{
+  "id": "1002",
+  "type": "image",
+  "type_name": "Image",
+  "version": "1.0.0",
+  "name": "Community consultation photo",
+  "short_name": "consultation-photo",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://picsum.photos/id/1015/640/480",
+  "urls": ["https://picsum.photos/id/1015/640/480"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {},
+  "child_count": 0
+}

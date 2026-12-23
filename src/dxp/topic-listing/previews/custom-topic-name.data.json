@@ -1,0 +1,9 @@
+{
+  "listMode": "Links",
+  "topicSource": "matrix-asset://ntg/5001",
+  "topicName": "A Custom Heading, Not the Page Name",
+  "linkSources": [
+    "matrix-asset://ntg/5101",
+    "matrix-asset://ntg/5102"
+  ]
+}

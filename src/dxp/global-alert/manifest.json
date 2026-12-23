@@ -1,0 +1,97 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "global-alert",
+  "displayName": "Global Alert",
+  "description": "A colour-coded, dismissible site-wide alert banner for informational, warning, or critical messages, with an optional inline link or action button. Place one instance per message; multiple instances stack in the order placed (order them most severe first).",
+  "icon": {
+    "id": "campaign",
+    "color": {
+      "type": "enum",
+      "value": "red"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.9",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "alerts": {
+            "type": "array",
+            "title": "Alert",
+            "items": {
+              "type": "object",
+              "required": [
+                "alertType",
+                "message"
+              ],
+              "properties": {
+                "alertType": {
+                  "type": "string",
+                  "title": "Alert type",
+                  "enum": [
+                    "Info",
+                    "Warning",
+                    "Critical",
+                    "Info-alt"
+                  ],
+                  "default": "Info",
+                  "ui:metadata": {
+                    "quickOption": true
+                  }
+                },
+                "message": {
+                  "type": "FormattedText",
+                  "title": "Message",
+                  "default": "",
+                  "ui:metadata": {
+                    "inlineEditable": true
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "title": "Call to action link",
+                  "items": {
+                    "title": "Call to action link",
+                    "description": "Select a Matrix page or data record.",
+                    "type": "SquizLink",
+                    "matrixAssetTypes": [
+                      "pageStandard",
+                      "pageContent",
+                      "dataRecord",
+                      "link",
+                      "redirectPage"
+                    ]
+                  }
+                },
+                "dismissible": {
+                  "type": "string",
+                  "title": "Dismissible",
+                  "description": "Session: remains dismissed until there is a new browser session. \nLocal: remains dismissed until a user clears their browser data.",
+                  "default": "No",
+                  "enum": [
+                    "No",
+                    "Session: until new browser restarts",
+                    "Local: semi-permanent, until user clears data"
+                  ]
+                }
+              }
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        }
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

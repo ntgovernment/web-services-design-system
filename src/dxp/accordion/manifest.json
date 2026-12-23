@@ -1,0 +1,82 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "accordion",
+  "displayName": "Accordion",
+  "description": "A vertically stacked list of expandable/collapsible items with an optional open all/close all control.",
+  "icon": {
+    "id": "expand_more",
+    "color": {
+      "type": "enum",
+      "value": "purple"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.17",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "title": "Items",
+            "description": "Items to show in the accordion.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Title",
+                  "ui:metadata": {
+                    "inlineEditable": true
+                  }
+                },
+                "content": {
+                  "type": "FormattedText",
+                  "title": "Content",
+                  "ui:metadata": {
+                    "inlineEditable": true
+                  }
+                },
+                "publishItem": {
+                  "type": "string",
+                  "title": "Publish item",
+                  "description": "Hide this item without deleting it.",
+                  "enum": [
+                    "Yes",
+                    "No"
+                  ],
+                  "default": "Yes"
+                }
+              },
+              "required": [
+                "title",
+                "content"
+              ]
+            },
+            "default": []
+          },
+          "showToggleAll": {
+            "type": "boolean",
+            "title": "Show toggle all",
+            "description": "Adds an Open all/Close all control above the items.",
+            "default": false
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Primary",
+  "value": "Text",
+  "placeholder": "Search",
+  "variant": "primary",
+  "state": "populated",
+  "showClear": true
+}

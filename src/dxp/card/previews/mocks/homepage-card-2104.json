@@ -1,0 +1,21 @@
+{
+  "id": "2104",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Card title 4",
+  "short_name": "card-title-4",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/card-title-4",
+  "urls": ["https://example.com/card-title-4"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["bell"],
+    "content-cardDescription": ["Placeholder description text. Sed do eiusmod tempor incididunt ut labore et dolore."]
+  },
+  "child_count": 0
+}

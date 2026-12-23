@@ -1,0 +1,20 @@
+{
+  "id": "3103",
+  "type": "dataRecord",
+  "type_name": "Data Record",
+  "version": "1.0.0",
+  "name": "Get in touch",
+  "short_name": "get-in-touch",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/grants/contact",
+  "urls": ["https://example.com/grants/contact"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["circle-info"]
+  },
+  "child_count": 0
+}

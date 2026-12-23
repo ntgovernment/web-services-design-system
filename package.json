@@ -1,0 +1,34 @@
+{
+  "name": "web-design-system-light",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs",
+    "build:dxp": "node scripts/build-dxp.mjs",
+    "dxp": "dxp-next",
+    "prestorybook": "npm run build",
+    "storybook": "storybook dev -p 6006",
+    "prestorybook:build": "npm run build",
+    "storybook:build": "storybook build --output-dir docs",
+    "test:storybook": "npm run storybook:build && node --test tests/storybook.test.mjs",
+    "test": "npm run build && npm run build:dxp && node --test tests/build.test.mjs"
+  },
+  "devDependencies": {
+    "@csstools/postcss-global-data": "^4.0.0",
+    "@squiz/dxp-cli-next": "5.37.0",
+    "@storybook/addon-a11y": "^10.4.6",
+    "@storybook/addon-docs": "^10.4.6",
+    "@storybook/csf-plugin": "^10.4.6",
+    "@storybook/web-components-vite": "^10.4.6",
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "lit": "^3.3.3",
+    "postcss": "^8.5.15",
+    "postcss-custom-media": "^12.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "storybook": "^10.4.6",
+    "vite": "^8.0.12"
+  }
+}

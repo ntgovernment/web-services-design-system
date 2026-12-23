@@ -1,0 +1,13 @@
+{
+  "variant": "primary",
+  "title": "Banner Without a Call to Action",
+  "description": "This banner demonstrates the component with the call to action button hidden.",
+  "cta": { "text": "Learn more", "url": "#" },
+  "visibilityOptions": { "showCta": false },
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Service 1", "url": "#" },
+    { "text": "Service 2", "url": "#" },
+    { "text": "Service 3", "url": "#" }
+  ]
+}

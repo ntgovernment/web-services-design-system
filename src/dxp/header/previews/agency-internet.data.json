@@ -1,0 +1,27 @@
+{
+  "variant": "agency-internet",
+  "agencyName": "Department of Corporate and Digital Development",
+  "agencyLinkType": "custom-url",
+  "agencyCustomUrl": "https://dcdd.nt.gov.au",
+  "logoSource": "/src/dxp/header/previews/mocks/ntg-primary-reverse.svg",
+  "logoLink": {
+    "text": "NT.GOV.AU",
+    "url": "https://nt.gov.au"
+  },
+  "links": [
+    {
+      "label": "Find online services",
+      "link": {
+        "text": "Find online services",
+        "url": "https://nt.gov.au/services"
+      }
+    },
+    {
+      "label": "Contacts",
+      "link": { "text": "Contacts", "url": "https://nt.gov.au/contacts" }
+    }
+  ],
+  "searchPlaceholder": "Search",
+  "searchAction": "/search",
+  "searchQueryParam": "q"
+}

@@ -1,0 +1,15 @@
+[data-component="dxp-inspector"] {
+    > details {
+        width: 100%;
+        background: var(--clr-bg-default);
+        padding: var(--sp-md);
+    }
+    &.at-bottom {
+        position: relative;
+        height: 0;
+        > details {
+            position: absolute;
+            bottom: 0;
+        }
+    }
+}

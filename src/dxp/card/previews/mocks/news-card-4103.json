@@ -1,0 +1,31 @@
+{
+  "id": "4103",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "News card title 3",
+  "short_name": "news-card-title-3",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2026-06-01T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2026-06-01T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2026-06-01T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/news-card-title-3",
+  "urls": ["https://example.com/news-card-title-3"],
+  "attributes": {},
+  "additional": {},
+  "thumbnail": {
+    "asset_id": "4113",
+    "url": "https://picsum.photos/id/4103/640/480",
+    "file_name": "news-card-title-3.jpg",
+    "width": 640,
+    "height": 480,
+    "file_type": "jpg",
+    "title": "News card title 3 photo",
+    "alt": "Placeholder news card image"
+  },
+  "metadata": {
+    "content-cardDescription": ["Placeholder description text. Ac laoreet est volutpat in, vestibulum ante ipsum primis."],
+    "news-datePublished": ["1 Jun 2026"]
+  },
+  "child_count": 0
+}

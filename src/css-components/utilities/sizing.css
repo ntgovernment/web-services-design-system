@@ -1,0 +1,25 @@
+/**
+ * Sizing utilities -- Bootstrap-style, generic percentages (no token
+ * dependency; width/height don't have a dedicated token scale).
+ *
+ * `!important` is deliberate here, same reasoning as spacing.css: this
+ * project's component CSS (src/dxp/*) is loaded unlayered (plain JS-side
+ * imports in entry.js, no `@layer(...)`), so a normal-priority utility rule
+ * would always lose to it regardless of specificity or import order.
+ */
+
+/* width */
+.w-25 { width: 25% !important; }
+.w-50 { width: 50% !important; }
+.w-75 { width: 75% !important; }
+.w-100 { width: 100% !important; }
+.w-auto { width: auto !important; }
+.mw-100 { max-width: 100% !important; }
+
+/* height */
+.h-25 { height: 25% !important; }
+.h-50 { height: 50% !important; }
+.h-75 { height: 75% !important; }
+.h-100 { height: 100% !important; }
+.h-auto { height: auto !important; }
+.mh-100 { max-height: 100% !important; }

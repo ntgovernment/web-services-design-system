@@ -1,0 +1,29 @@
+:root {
+  --story-bg: #fff;
+}
+
+#root-inner {
+  overflow-x: hidden;
+}
+
+#storybook-docs [id*="anchor--"] .docs-story {
+  background: var(--story-bg) !important;
+}
+
+.subtle {
+  opacity: .3;
+}
+
+table.story {
+  width: 100%;
+  border-collapse: collapse;
+
+  td, th {
+    padding: .25rem;
+    border: 1px dotted color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  th {
+    opacity: .3;
+  }
+}

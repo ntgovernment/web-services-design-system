@@ -1,0 +1,6 @@
+node_modules/
+.dist-tmp/
+.dxp/
+.dxp-build/
+storybook-static/
+/docs/

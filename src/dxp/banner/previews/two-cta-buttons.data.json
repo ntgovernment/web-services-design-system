@@ -1,0 +1,10 @@
+{
+  "variant": "secondary",
+  "title": "Digital Futures Strategy 2026-2028",
+  "description": "Technology plays a key role in many aspects of our lives, and increasing the use of modern technology will empower Territorians and grow our economy. The NT Government can simplify touchpoints and reduce burden for business and the community.",
+  "cta": { "text": "Download the strategy (PDF)", "url": "#" },
+  "ctaVariant": "primary",
+  "secondaryCta": { "text": "Download the summary (PDF)", "url": "#" },
+  "secondaryCtaVariant": "secondary",
+  "visibilityOptions": { "showDecorative": false }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "content-nester",
+  "displayName": "Content Nester",
+  "description": "Renders another selected asset's own content inline on the current page -- the DXP equivalent of classic Matrix's \"Nested Content\" component, which new Content Pages have no built-in replacement for.",
+  "icon": {
+    "id": "layers",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.14",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "format": "matrix-asset-uri",
+            "title": "Asset to nest",
+            "description": "The picked asset's content renders here. Blank shows nothing."
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/9001": {
+      "type": "file",
+      "path": "previews/mocks/bodycopy-9001.json"
+    },
+    "matrix-asset://ntg/9002": {
+      "type": "file",
+      "path": "previews/mocks/bodycopy-fullwidth-compat-9002.json"
+    },
+    "matrix-asset://ntg/9003": {
+      "type": "file",
+      "path": "previews/mocks/content-page-9003.json"
+    }
+  }
+}

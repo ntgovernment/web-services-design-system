@@ -1,0 +1,63 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "image-gallery",
+  "displayName": "Image Gallery",
+  "description": "A responsive image grid with a lightbox viewer (previous/next, zoom, thumbnails), populated from selected images and/or a folder of images.",
+  "icon": {
+    "id": "photo_library",
+    "color": {
+      "type": "enum",
+      "value": "teal"
+    }
+  },
+  "type": "edge",
+  "version": "0.4.15",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "imageSources": {
+            "type": "array",
+            "title": "Images",
+            "description": "Select one or more images.",
+            "items": {
+              "type": "string",
+              "format": "matrix-asset-uri"
+            }
+          },
+          "imageFolder": {
+            "type": "string",
+            "title": "Folder of images",
+            "description": "Or select a folder to include every image inside it.",
+            "format": "matrix-asset-uri",
+            "matrixAssetTypes": ["folder"]
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/9001": {
+      "type": "file",
+      "path": "previews/mocks/image-9001.json"
+    }
+  }
+}

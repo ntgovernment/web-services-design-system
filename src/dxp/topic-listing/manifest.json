@@ -1,0 +1,150 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "topic-listing",
+  "displayName": "Topic Listing",
+  "description": "A topic summary (title, description, \"find out more\" button) from a selected Squiz page, paired with a list of other selected assets in an editor-chosen layout: Topics, Links, or Document.",
+  "icon": {
+    "id": "topic",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.12",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "listMode": {
+            "type": "string",
+            "title": "List mode",
+            "description": "Layout for the items below: Topics (title + description), Links (plain list), or Document (file details).",
+            "enum": [
+              "Topics",
+              "Links",
+              "Document"
+            ],
+            "default": "Links"
+          },
+          "topicSource": {
+            "type": "string",
+            "format": "matrix-asset-uri",
+            "title": "Main topic",
+            "description": "Optional. Title, description, and button link come from its metadata."
+          },
+          "topicName": {
+            "type": "string",
+            "title": "Main topic name",
+            "description": "Overrides the heading. Blank uses the main topic's page name.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "linkSources": {
+            "type": "array",
+            "title": "Other links",
+            "description": "Pages or documents related to the topic (up to 10).",
+            "items": {
+              "type": "string",
+              "format": "matrix-asset-uri"
+            }
+          },
+          "parentAsset": {
+            "type": "string",
+            "format": "matrix-asset-uri",
+            "title": "Parent / folder",
+            "description": "Include all of its children as additional links.",
+            "matrixAssetTypes": [
+              "folder",
+              "pageStandard",
+              "pageContent"
+            ]
+          },
+          "visibilityOptions": {
+            "type": "object",
+            "title": "Visibility options",
+            "description": "Show or hide elements of the topic listing.",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "showDescription": {
+                "type": "boolean",
+                "title": "Show topic description",
+                "default": true
+              },
+              "showActionLink": {
+                "type": "boolean",
+                "title": "Show \"Find out more\" button",
+                "default": true
+              },
+              "showItemDescription": {
+                "type": "boolean",
+                "title": "Show item description",
+                "default": true
+              }
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/5001": {
+      "type": "file",
+      "path": "previews/mocks/topic-5001.json"
+    },
+    "matrix-asset://ntg/5101": {
+      "type": "file",
+      "path": "previews/mocks/link-5101.json"
+    },
+    "matrix-asset://ntg/5102": {
+      "type": "file",
+      "path": "previews/mocks/link-5102.json"
+    },
+    "matrix-asset://ntg/5201": {
+      "type": "file",
+      "path": "previews/mocks/document-5201.json"
+    },
+    "matrix-asset://ntg/5202": {
+      "type": "file",
+      "path": "previews/mocks/document-5202.json"
+    },
+    "matrix-asset://ntg/5301": {
+      "type": "file",
+      "path": "previews/mocks/child-5301.json"
+    },
+    "matrix-asset://ntg/5302": {
+      "type": "file",
+      "path": "previews/mocks/child-5302.json"
+    },
+    "matrix-asset://ntg/5303": {
+      "type": "file",
+      "path": "previews/mocks/child-5303.json"
+    },
+    "matrix-asset://ntg/5304": {
+      "type": "file",
+      "path": "previews/mocks/child-5304.json"
+    }
+  }
+}

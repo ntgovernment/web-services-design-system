@@ -1,0 +1,8 @@
+{
+  "cardMode": "Mini Cards",
+  "assets": [
+    "matrix-asset://ntg/3101",
+    "matrix-asset://ntg/3102",
+    "matrix-asset://ntg/3103"
+  ]
+}

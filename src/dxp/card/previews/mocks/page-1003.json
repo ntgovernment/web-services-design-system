@@ -1,0 +1,33 @@
+{
+  "id": "1003",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Grants Information Session",
+  "short_name": "grants-info-session",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-02-01T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-20T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-20T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/news/grants-info-session",
+  "urls": ["https://example.com/news/grants-info-session"],
+  "attributes": {},
+  "additional": {},
+  "thumbnail": {
+    "asset_id": "1004",
+    "url": "https://picsum.photos/id/1024/640/480",
+    "file_name": "grants-session.jpg",
+    "width": 640,
+    "height": 480,
+    "file_type": "jpg",
+    "title": "Grants information session",
+    "alt": "Attendees at a community grants information session"
+  },
+  "metadata": {
+    "Category": ["Event"],
+    "Date": ["2 Mar 2025"],
+    "content-cardDescription": ["Join a free information session on the upcoming community grants round."],
+    "content-cardImagePhoto": ["1004"]
+  },
+  "child_count": 0
+}

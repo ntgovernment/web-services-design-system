@@ -1,0 +1,15 @@
+{
+  "variant": "primary",
+  "title": "Health and Wellbeing",
+  "description": "Access health services, find medical facilities, and learn about public health programs in the Northern Territory.",
+  "cta": { "text": "Find health services", "url": "#" },
+  "linksHeading": "Featured",
+  "links": [
+    { "text": "COVID-19 information", "url": "#" },
+    { "text": "Mental health support", "url": "#" },
+    { "text": "Hospital locations", "url": "#" },
+    { "text": "Medicare services", "url": "#" }
+  ],
+  "label": "Home",
+  "href": "/"
+}

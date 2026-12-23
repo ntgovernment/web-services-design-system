@@ -1,0 +1,124 @@
+:root,
+[data-theme="ntg"],
+[data-theme="central"] {
+  --base-font-stack:
+    var(--type-font-family-default), var(--type-font-family-alt), system-ui,
+    sans-serif;
+}
+/**
+* This sets up typography calculations.
+* then we can override the props per selector rather than repeating
+* this complex rule multiple times.
+* Any undeclared node will just inherit from body.
+*/
+:is(
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6,
+    p,
+    /* UA font-size overrides */
+    small,
+    sub,
+    sup
+    /* 
+    UA stylesheets set font on form controls — inheritance can't beat them 
+    these form nodes will be adjusted in forms.css
+    */
+    button,
+    input,
+    select,
+    textarea
+  ) {
+  font: 
+    /* weight */ var(--font-wieght, var(--type-body-default-weight))
+    /* 
+    size and lineheight 
+    tan(atan2(a,b)) will give us unitless line-height
+    */
+    var(--font-size, var(--type-body-default-size))/tan(
+      atan2(
+        var(--line-height, var(--type-body-default-lh)),
+        var(--font-size, var(--type-body-default-size))
+      )
+    )
+    var(--font-stack, var(--base-font-stack));
+  letter-spacing: var(--letter-spacing, 0);
+  margin-bottom: var(--margin-bottom, var(--sp-md));
+}
+
+body {
+  margin-bottom: 0;
+}
+
+h1,
+.h1 {
+  --font-size: var(--type-h1-size);
+  --font-weight: var(--type-h1-weight);
+  --line-height: var(--type-h1-lh);
+  --letter-spacing: var(--type-h1-ls);
+}
+
+h2,
+.h2 {
+  --font-size: var(--type-h2-size);
+  --font-weight: var(--type-h2-weight);
+  --line-height: var(--type-h2-lh);
+  --letter-spacing: var(--type-h2-ls);
+}
+
+h3,
+.h3 {
+  --font-size: var(--type-h3-size);
+  --font-weight: var(--type-h3-weight);
+  --line-height: var(--type-h3-lh);
+  --letter-spacing: var(--type-h3-ls);
+}
+
+h4,
+.h4 {
+  --font-size: var(--type-h4-size);
+  --font-weight: var(--type-h4-weight);
+  --line-height: var(--type-h4-lh);
+  --letter-spacing: var(--type-h4-ls);
+}
+
+h5,
+.h5 {
+  --font-size: var(--type-h5-size);
+  --font-weight: var(--type-h5-weight);
+  --line-height: var(--type-h5-lh);
+  --letter-spacing: var(--type-h5-ls);
+}
+
+h6,
+.h6 {
+  --font-size: var(--type-h6-size);
+  --font-weight: var(--type-h6-weight);
+  --line-height: var(--type-h6-lh);
+  --letter-spacing: var(--type-h6-ls);
+}
+
+small,
+sup,
+sub {
+  --font-size: var(--type-body-sm-size);
+  --font-weight: var(--type-body-sm-weight);
+  --line-height: var(--type-body-sm-lh);
+  --letter-spacing: var(--type-body-sm-ls);
+  --margin-bottom: 0;
+}
+
+strong,
+b {
+  font-weight: var(--type-body-default-bold-weight);
+}

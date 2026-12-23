@@ -1,0 +1,12 @@
+{
+  "cardMode": "News Cards",
+  "assets": [
+    "matrix-asset://ntg/4101",
+    "matrix-asset://ntg/4102",
+    "matrix-asset://ntg/4103"
+  ],
+  "layoutOptions": {
+    "sectionHeading": "What we are doing",
+    "viewAllButton": { "text": "View all", "url": "/news" }
+  }
+}

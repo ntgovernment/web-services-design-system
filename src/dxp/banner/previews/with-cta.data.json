@@ -1,0 +1,12 @@
+{
+  "variant": "secondary",
+  "title": "Publication title",
+  "description": "Optional short description of the publication or resource, summarising what it covers and who it's for.",
+  "cta": { "text": "Download the report (PDF)", "url": "#" },
+  "breadcrumbs": [
+    { "label": "Home", "href": "/" },
+    { "label": "Publications", "href": "/publications" },
+    { "label": "Current page", "isCurrent": true }
+  ],
+  "visibilityOptions": { "showDecorative": false }
+}

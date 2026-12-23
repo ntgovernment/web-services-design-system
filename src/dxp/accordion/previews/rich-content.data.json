@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Product Features",
+      "content": "<h4>Key Features:</h4><ul><li>Responsive design out of the box</li><li>Themeable with design tokens</li><li>TypeScript support included</li><li>Comprehensive documentation</li></ul>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Technical Specifications",
+      "content": "<p><strong>Framework:</strong> React 19+</p><p><strong>Styling:</strong> CSS Custom Properties</p><p><strong>Build:</strong> Vite + PostCSS</p>",
+      "publishItem": "Yes"
+    },
+    {
+      "title": "Browser Support",
+      "content": "<table><thead><tr><th>Browser</th><th>Minimum Version</th></tr></thead><tbody><tr><td>Chrome</td><td>90+</td></tr><tr><td>Firefox</td><td>88+</td></tr><tr><td>Safari</td><td>14+</td></tr><tr><td>Edge</td><td>90+</td></tr></tbody></table>",
+      "publishItem": "Yes"
+    }
+  ],
+  "showToggleAll": true
+}

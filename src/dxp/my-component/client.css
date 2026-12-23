@@ -1,0 +1,31 @@
+/**
+ * My Component - Client-side styles
+ */
+
+[data-component="my-component"] {
+  padding: 1.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  max-width: 600px;
+  color: lime;
+}
+
+.my-component__text {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* Special variant styling */
+.my-component--special {
+  border-color: #6366f1;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+}
+
+.my-component--special .my-component__text {
+  color: #4338ca;
+  font-weight: 600;
+  font-size: 1.25rem;
+}

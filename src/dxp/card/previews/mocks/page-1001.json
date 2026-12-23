@@ -1,0 +1,33 @@
+{
+  "id": "1001",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Community Consultation Opens for Major Project",
+  "short_name": "community-consultation",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/news/community-consultation",
+  "urls": ["https://example.com/news/community-consultation"],
+  "attributes": {},
+  "additional": {},
+  "thumbnail": {
+    "asset_id": "1002",
+    "url": "https://picsum.photos/id/1015/640/480",
+    "file_name": "consultation.jpg",
+    "width": 640,
+    "height": 480,
+    "file_type": "jpg",
+    "title": "Community consultation photo",
+    "alt": "Residents at a community consultation meeting"
+  },
+  "metadata": {
+    "Category": ["News"],
+    "Date": ["17 Feb 2025"],
+    "content-cardDescription": ["Residents invited to provide feedback on proposed infrastructure improvements in the greater Darwin area."],
+    "content-cardImagePhoto": ["1002"]
+  },
+  "child_count": 0
+}

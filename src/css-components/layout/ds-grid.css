@@ -1,0 +1,61 @@
+/**
+* Grid Guid Columns
+* 
+* * zero to `--mq-desktop`
+*   * 4 columns
+* * `--mq-desktop` and above
+*   * 12 columns
+* Gaps
+* * zero to `--mq-desktop-lg`
+*   * var(--sp-md)
+* * `--mq-desktop-lg` and above
+*   * var(--sp-2xl) 
+*/
+.ds-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-md);
+    @media (--mq-desktop) {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    @media (--mq-desktop-lg) {
+        gap: var(--sp-2xl);
+    }
+
+    > * {
+        grid-column: 2;
+        &.col-left {
+            grid-column: 1 / span 2;
+        }
+        &.col-right {
+            grid-column: 3 / span 2;
+        }
+        @media (--mq-desktop) {
+            grid-column: 3;
+            &.col-left {
+                grid-column: 1 / span 6;
+            }
+            &.col-right {
+                grid-column: 7 / span 6;
+            }
+        }
+    }
+}
+
+.ds-grid-flex {
+    display: flex;
+    gap: var(--sp-md);
+    @media (--mq-desktop-lg) {
+        gap: var(--sp-2xl);
+    } 
+}
+
+.grid-guides {
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+}

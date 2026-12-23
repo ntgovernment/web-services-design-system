@@ -1,0 +1,44 @@
+/**
+ * Text utilities -- Bootstrap-style.
+ *
+ * `fw-bold`/`fw-normal` use literal 700/400, not a var(--type-*) reference:
+ * every --type-*-weight token in ntg.tokens.css resolves "bold" variants to
+ * 700 and "default/normal" variants to 400, consistently, but there is no
+ * single *generic* (context-free) weight token -- they're all named per
+ * text style (--type-h1-weight, --type-body-default-bold-weight, etc).
+ * Using the literal, consistently-confirmed value is more honest here than
+ * pointing at a token that doesn't actually exist in generic form.
+ *
+ * `!important` is deliberate here, same reasoning as spacing.css: this
+ * project's component CSS (src/dxp/*) is loaded unlayered (plain JS-side
+ * imports in entry.js, no `@layer(...)`), so a normal-priority utility rule
+ * would always lose to it regardless of specificity or import order.
+ */
+
+/* alignment */
+.text-start { text-align: start !important; }
+.text-center { text-align: center !important; }
+.text-end { text-align: end !important; }
+
+/* wrapping / overflow */
+.text-truncate {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.text-nowrap { white-space: nowrap !important; }
+.text-wrap { white-space: normal !important; }
+.text-break {
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+/* transform */
+.text-uppercase { text-transform: uppercase !important; }
+.text-lowercase { text-transform: lowercase !important; }
+.text-capitalize { text-transform: capitalize !important; }
+.text-normal-case { text-transform: none !important; }
+
+/* weight */
+.fw-bold { font-weight: 700 !important; }
+.fw-normal { font-weight: 400 !important; }

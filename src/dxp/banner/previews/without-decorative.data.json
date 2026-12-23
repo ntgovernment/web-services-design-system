@@ -1,0 +1,13 @@
+{
+  "variant": "primary",
+  "title": "Clean Banner Design",
+  "description": "This banner demonstrates the component without decorative background elements.",
+  "cta": { "text": "Learn more", "url": "#" },
+  "visibilityOptions": { "showDecorative": false },
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Service 1", "url": "#" },
+    { "text": "Service 2", "url": "#" },
+    { "text": "Service 3", "url": "#" }
+  ]
+}

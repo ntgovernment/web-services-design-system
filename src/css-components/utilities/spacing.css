@@ -1,0 +1,529 @@
+/**
+ * Generic spacing utilities --  built directly on the
+ * project's own --sp-* spacing tokens (see @ntgovernment/web-design-system-tokens).
+ *
+ * Naming: {m|p}{direction}-{size}
+ *   m = margin, p = padding
+ *   direction: t (top), b (bottom), s (inline-start), e (inline-end),
+ *              x (inline, i.e. start+end), y (block, i.e. top+bottom),
+ *              or omitted (all four sides)
+ *   size: 0, xxs, xs, sm, md, lg, xl, 2xl, 3xl, 4xl, 5xl -- matches the
+ *         --sp-* token scale exactly (see ntg.tokens.css)
+ *
+ * Examples: .mt-md (margin-top: var(--sp-md)), .px-xl (padding-inline:
+ * var(--sp-xl)), .m-0 (margin: 0), .mx-auto (margin-inline: auto).
+ *
+ * Logical properties throughout (inline-start/end, inline, block) rather
+ * than physical left/right, matching current Bootstrap 5 practice.
+ *
+ * `!important` on every declaration is deliberate, not an oversight: this
+ * project's component CSS (src/dxp/*) is loaded unlayered (plain JS-side
+ * imports in entry.js, no `@layer(...)`), so a normal-priority utility rule
+ * would always lose to it regardless of specificity or import order. This
+ * is the one place in the codebase `!important` is used intentionally -- it
+ * is what makes these classes reliably override component spacing, exactly
+ * like Bootstrap's own spacing utilities. Don't add !important elsewhere to
+ * compensate for a specificity problem; fix the selector instead.
+ *
+ * This is a deliberately flat, non-BEM naming convention -- unlike every
+ * other class in this codebase, these are generic utilities, not component
+ * classes, and are meant to be reused across any markup.
+ */
+
+/* margin top */
+.mt-0 {
+  margin-top: 0 !important;
+}
+.mt-xxs {
+  margin-top: var(--sp-xxs) !important;
+}
+.mt-xs {
+  margin-top: var(--sp-xs) !important;
+}
+.mt-sm {
+  margin-top: var(--sp-sm) !important;
+}
+.mt-md {
+  margin-top: var(--sp-md) !important;
+}
+.mt-lg {
+  margin-top: var(--sp-lg) !important;
+}
+.mt-xl {
+  margin-top: var(--sp-xl) !important;
+}
+.mt-2xl {
+  margin-top: var(--sp-2xl) !important;
+}
+.mt-3xl {
+  margin-top: var(--sp-3xl) !important;
+}
+.mt-4xl {
+  margin-top: var(--sp-4xl) !important;
+}
+.mt-5xl {
+  margin-top: var(--sp-5xl) !important;
+}
+
+/* margin bottom */
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+.mb-xxs {
+  margin-bottom: var(--sp-xxs) !important;
+}
+.mb-xs {
+  margin-bottom: var(--sp-xs) !important;
+}
+.mb-sm {
+  margin-bottom: var(--sp-sm) !important;
+}
+.mb-md {
+  margin-bottom: var(--sp-md) !important;
+}
+.mb-lg {
+  margin-bottom: var(--sp-lg) !important;
+}
+.mb-xl {
+  margin-bottom: var(--sp-xl) !important;
+}
+.mb-2xl {
+  margin-bottom: var(--sp-2xl) !important;
+}
+.mb-3xl {
+  margin-bottom: var(--sp-3xl) !important;
+}
+.mb-4xl {
+  margin-bottom: var(--sp-4xl) !important;
+}
+.mb-5xl {
+  margin-bottom: var(--sp-5xl) !important;
+}
+
+/* margin start */
+.ms-0 {
+  margin-inline-start: 0 !important;
+}
+.ms-xxs {
+  margin-inline-start: var(--sp-xxs) !important;
+}
+.ms-xs {
+  margin-inline-start: var(--sp-xs) !important;
+}
+.ms-sm {
+  margin-inline-start: var(--sp-sm) !important;
+}
+.ms-md {
+  margin-inline-start: var(--sp-md) !important;
+}
+.ms-lg {
+  margin-inline-start: var(--sp-lg) !important;
+}
+.ms-xl {
+  margin-inline-start: var(--sp-xl) !important;
+}
+.ms-2xl {
+  margin-inline-start: var(--sp-2xl) !important;
+}
+.ms-3xl {
+  margin-inline-start: var(--sp-3xl) !important;
+}
+.ms-4xl {
+  margin-inline-start: var(--sp-4xl) !important;
+}
+.ms-5xl {
+  margin-inline-start: var(--sp-5xl) !important;
+}
+
+/* margin end */
+.me-0 {
+  margin-inline-end: 0 !important;
+}
+.me-xxs {
+  margin-inline-end: var(--sp-xxs) !important;
+}
+.me-xs {
+  margin-inline-end: var(--sp-xs) !important;
+}
+.me-sm {
+  margin-inline-end: var(--sp-sm) !important;
+}
+.me-md {
+  margin-inline-end: var(--sp-md) !important;
+}
+.me-lg {
+  margin-inline-end: var(--sp-lg) !important;
+}
+.me-xl {
+  margin-inline-end: var(--sp-xl) !important;
+}
+.me-2xl {
+  margin-inline-end: var(--sp-2xl) !important;
+}
+.me-3xl {
+  margin-inline-end: var(--sp-3xl) !important;
+}
+.me-4xl {
+  margin-inline-end: var(--sp-4xl) !important;
+}
+.me-5xl {
+  margin-inline-end: var(--sp-5xl) !important;
+}
+
+/* margin inline */
+.mx-0 {
+  margin-inline: 0 !important;
+}
+.mx-xxs {
+  margin-inline: var(--sp-xxs) !important;
+}
+.mx-xs {
+  margin-inline: var(--sp-xs) !important;
+}
+.mx-sm {
+  margin-inline: var(--sp-sm) !important;
+}
+.mx-md {
+  margin-inline: var(--sp-md) !important;
+}
+.mx-lg {
+  margin-inline: var(--sp-lg) !important;
+}
+.mx-xl {
+  margin-inline: var(--sp-xl) !important;
+}
+.mx-2xl {
+  margin-inline: var(--sp-2xl) !important;
+}
+.mx-3xl {
+  margin-inline: var(--sp-3xl) !important;
+}
+.mx-4xl {
+  margin-inline: var(--sp-4xl) !important;
+}
+.mx-5xl {
+  margin-inline: var(--sp-5xl) !important;
+}
+
+/* margin block */
+.my-0 {
+  margin-block: 0 !important;
+}
+.my-xxs {
+  margin-block: var(--sp-xxs) !important;
+}
+.my-xs {
+  margin-block: var(--sp-xs) !important;
+}
+.my-sm {
+  margin-block: var(--sp-sm) !important;
+}
+.my-md {
+  margin-block: var(--sp-md) !important;
+}
+.my-lg {
+  margin-block: var(--sp-lg) !important;
+}
+.my-xl {
+  margin-block: var(--sp-xl) !important;
+}
+.my-2xl {
+  margin-block: var(--sp-2xl) !important;
+}
+.my-3xl {
+  margin-block: var(--sp-3xl) !important;
+}
+.my-4xl {
+  margin-block: var(--sp-4xl) !important;
+}
+.my-5xl {
+  margin-block: var(--sp-5xl) !important;
+}
+
+/* margin */
+.m-0 {
+  margin: 0 !important;
+}
+.m-xxs {
+  margin: var(--sp-xxs) !important;
+}
+.m-xs {
+  margin: var(--sp-xs) !important;
+}
+.m-sm {
+  margin: var(--sp-sm) !important;
+}
+.m-md {
+  margin: var(--sp-md) !important;
+}
+.m-lg {
+  margin: var(--sp-lg) !important;
+}
+.m-xl {
+  margin: var(--sp-xl) !important;
+}
+.m-2xl {
+  margin: var(--sp-2xl) !important;
+}
+.m-3xl {
+  margin: var(--sp-3xl) !important;
+}
+.m-4xl {
+  margin: var(--sp-4xl) !important;
+}
+.m-5xl {
+  margin: var(--sp-5xl) !important;
+}
+
+/* padding top */
+.pt-0 {
+  padding-top: 0 !important;
+}
+.pt-xxs {
+  padding-top: var(--sp-xxs) !important;
+}
+.pt-xs {
+  padding-top: var(--sp-xs) !important;
+}
+.pt-sm {
+  padding-top: var(--sp-sm) !important;
+}
+.pt-md {
+  padding-top: var(--sp-md) !important;
+}
+.pt-lg {
+  padding-top: var(--sp-lg) !important;
+}
+.pt-xl {
+  padding-top: var(--sp-xl) !important;
+}
+.pt-2xl {
+  padding-top: var(--sp-2xl) !important;
+}
+.pt-3xl {
+  padding-top: var(--sp-3xl) !important;
+}
+.pt-4xl {
+  padding-top: var(--sp-4xl) !important;
+}
+.pt-5xl {
+  padding-top: var(--sp-5xl) !important;
+}
+
+/* padding bottom */
+.pb-0 {
+  padding-bottom: 0 !important;
+}
+.pb-xxs {
+  padding-bottom: var(--sp-xxs) !important;
+}
+.pb-xs {
+  padding-bottom: var(--sp-xs) !important;
+}
+.pb-sm {
+  padding-bottom: var(--sp-sm) !important;
+}
+.pb-md {
+  padding-bottom: var(--sp-md) !important;
+}
+.pb-lg {
+  padding-bottom: var(--sp-lg) !important;
+}
+.pb-xl {
+  padding-bottom: var(--sp-xl) !important;
+}
+.pb-2xl {
+  padding-bottom: var(--sp-2xl) !important;
+}
+.pb-3xl {
+  padding-bottom: var(--sp-3xl) !important;
+}
+.pb-4xl {
+  padding-bottom: var(--sp-4xl) !important;
+}
+.pb-5xl {
+  padding-bottom: var(--sp-5xl) !important;
+}
+
+/* padding start */
+.ps-0 {
+  padding-inline-start: 0 !important;
+}
+.ps-xxs {
+  padding-inline-start: var(--sp-xxs) !important;
+}
+.ps-xs {
+  padding-inline-start: var(--sp-xs) !important;
+}
+.ps-sm {
+  padding-inline-start: var(--sp-sm) !important;
+}
+.ps-md {
+  padding-inline-start: var(--sp-md) !important;
+}
+.ps-lg {
+  padding-inline-start: var(--sp-lg) !important;
+}
+.ps-xl {
+  padding-inline-start: var(--sp-xl) !important;
+}
+.ps-2xl {
+  padding-inline-start: var(--sp-2xl) !important;
+}
+.ps-3xl {
+  padding-inline-start: var(--sp-3xl) !important;
+}
+.ps-4xl {
+  padding-inline-start: var(--sp-4xl) !important;
+}
+.ps-5xl {
+  padding-inline-start: var(--sp-5xl) !important;
+}
+
+/* padding end */
+.pe-0 {
+  padding-inline-end: 0 !important;
+}
+.pe-xxs {
+  padding-inline-end: var(--sp-xxs) !important;
+}
+.pe-xs {
+  padding-inline-end: var(--sp-xs) !important;
+}
+.pe-sm {
+  padding-inline-end: var(--sp-sm) !important;
+}
+.pe-md {
+  padding-inline-end: var(--sp-md) !important;
+}
+.pe-lg {
+  padding-inline-end: var(--sp-lg) !important;
+}
+.pe-xl {
+  padding-inline-end: var(--sp-xl) !important;
+}
+.pe-2xl {
+  padding-inline-end: var(--sp-2xl) !important;
+}
+.pe-3xl {
+  padding-inline-end: var(--sp-3xl) !important;
+}
+.pe-4xl {
+  padding-inline-end: var(--sp-4xl) !important;
+}
+.pe-5xl {
+  padding-inline-end: var(--sp-5xl) !important;
+}
+
+/* padding inline */
+.px-0 {
+  padding-inline: 0 !important;
+}
+.px-xxs {
+  padding-inline: var(--sp-xxs) !important;
+}
+.px-xs {
+  padding-inline: var(--sp-xs) !important;
+}
+.px-sm {
+  padding-inline: var(--sp-sm) !important;
+}
+.px-md {
+  padding-inline: var(--sp-md) !important;
+}
+.px-lg {
+  padding-inline: var(--sp-lg) !important;
+}
+.px-xl {
+  padding-inline: var(--sp-xl) !important;
+}
+.px-2xl {
+  padding-inline: var(--sp-2xl) !important;
+}
+.px-3xl {
+  padding-inline: var(--sp-3xl) !important;
+}
+.px-4xl {
+  padding-inline: var(--sp-4xl) !important;
+}
+.px-5xl {
+  padding-inline: var(--sp-5xl) !important;
+}
+
+/* padding block */
+.py-0 {
+  padding-block: 0 !important;
+}
+.py-xxs {
+  padding-block: var(--sp-xxs) !important;
+}
+.py-xs {
+  padding-block: var(--sp-xs) !important;
+}
+.py-sm {
+  padding-block: var(--sp-sm) !important;
+}
+.py-md {
+  padding-block: var(--sp-md) !important;
+}
+.py-lg {
+  padding-block: var(--sp-lg) !important;
+}
+.py-xl {
+  padding-block: var(--sp-xl) !important;
+}
+.py-2xl {
+  padding-block: var(--sp-2xl) !important;
+}
+.py-3xl {
+  padding-block: var(--sp-3xl) !important;
+}
+.py-4xl {
+  padding-block: var(--sp-4xl) !important;
+}
+.py-5xl {
+  padding-block: var(--sp-5xl) !important;
+}
+
+/* padding */
+.p-0 {
+  padding: 0 !important;
+}
+.p-xxs {
+  padding: var(--sp-xxs) !important;
+}
+.p-xs {
+  padding: var(--sp-xs) !important;
+}
+.p-sm {
+  padding: var(--sp-sm) !important;
+}
+.p-md {
+  padding: var(--sp-md) !important;
+}
+.p-lg {
+  padding: var(--sp-lg) !important;
+}
+.p-xl {
+  padding: var(--sp-xl) !important;
+}
+.p-2xl {
+  padding: var(--sp-2xl) !important;
+}
+.p-3xl {
+  padding: var(--sp-3xl) !important;
+}
+.p-4xl {
+  padding: var(--sp-4xl) !important;
+}
+.p-5xl {
+  padding: var(--sp-5xl) !important;
+}
+
+/* auto margins (centering) */
+.mx-auto {
+  margin-inline: auto !important;
+}
+.my-auto {
+  margin-block: auto !important;
+}

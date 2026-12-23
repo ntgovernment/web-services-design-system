@@ -1,0 +1,94 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "quick-exit",
+  "displayName": "Quick Exit",
+  "description": "A persistent safety banner that redirects to a neutral site when activated, and on Back/Forward afterward. Use only one instance per page.",
+  "environment": [
+    {
+      "name": "QUICK_EXIT_INSERT_TARGET",
+      "required": false
+    },
+    {
+      "name": "QUICK_EXIT_INSERT_POSITION",
+      "required": false
+    }
+  ],
+  "icon": {
+    "id": "logout",
+    "color": {
+      "type": "enum",
+      "value": "red"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.22",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "Quick_Exit": {
+            "type": "object",
+            "required": [
+              "label",
+              "message",
+              "exitUrl"
+            ],
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "properties": {
+              "label": {
+                "type": "string",
+                "title": "Label",
+                "description": "Heading shown inside the banner button.",
+                "default": "Quick exit",
+                "ui:metadata": {
+                  "inlineEditable": true
+                }
+              },
+              "message": {
+                "type": "string",
+                "title": "Message",
+                "description": "Text shown below the label.",
+                "default": "Click anywhere in this banner to exit. Call 000 if you're in immediate danger.",
+                "ui:metadata": {
+                  "inlineEditable": true
+                }
+              },
+              "exitUrl": {
+                "type": "SquizLink",
+                "title": "Exit destination",
+                "description": "Neutral site visitors are sent to, including on Back/Forward navigation.",
+                "default": {
+                  "text": "Google",
+                  "url": "https://www.google.com"
+                }
+              },
+              "whatIsThisHref": {
+                "type": "SquizLink",
+                "title": "\"What is this?\" link (optional)",
+                "description": "Explanation-page link. Blank hides it."
+              },
+              "ariaLabel": {
+                "type": "string",
+                "title": "Accessible label override",
+                "description": "Accessible name override for the region. Defaults to the label."
+              }
+            }
+          }
+        },
+        "required": [
+          "Quick_Exit"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

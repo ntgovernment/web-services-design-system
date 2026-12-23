@@ -1,0 +1,81 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "video-embed",
+  "displayName": "Video Embed",
+  "description": "A YouTube or Vimeo video, with an optional heading and rich text positioned beside it.",
+  "icon": {
+    "id": "smart_display",
+    "color": {
+      "type": "enum",
+      "value": "orange"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.9",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "videoUrl": {
+            "type": "string",
+            "title": "Video URL",
+            "description": "YouTube or Vimeo link.",
+            "format": "uri"
+          },
+          "includeText": {
+            "type": "string",
+            "title": "Include text",
+            "description": "Shows the heading and body text alongside the video.",
+            "enum": [
+              "Yes",
+              "No"
+            ],
+            "default": "No"
+          },
+          "textPosition": {
+            "type": "string",
+            "title": "Text position",
+            "description": "Where the text appears relative to the video.",
+            "enum": [
+              "Top",
+              "Bottom",
+              "Left",
+              "Right"
+            ],
+            "default": "Right"
+          },
+          "heading": {
+            "type": "string",
+            "title": "Heading",
+            "description": "Short heading shown above the body text.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "body": {
+            "type": "FormattedText",
+            "title": "Body",
+            "description": "Rich text content shown alongside the video.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "videoUrl"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

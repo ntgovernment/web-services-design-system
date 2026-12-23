@@ -1,0 +1,148 @@
+:root {
+  --content-max-width: none;
+  /* future tokens: --design-grid-max-width-* */
+  
+  @media (--mq-desktop) {
+    --content-max-width: var(--content-max-width-lg);
+  }
+  @media (--mq-desktop-lg) {
+    --content-max-width: var(--content-max-width-xl);
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+
+/**
+* Safe area top calculation for first-child
+* of the .before-main area
+*/
+.before-main,
+/* root-inner for storybook */
+#root-inner {
+  > :first-child {
+    --safe-area-top-result: calc(var(--safe-area-top-base, 0px) +  var(--emulate-safe-area-top, env(safe-area-inset-top, 0px)));
+  }
+}
+
+/**
+* Safe area top calculation for first-child
+* of the .before-main area
+*/
+.after-main,
+/* root-inner for storybook */
+#root-inner {
+  > :last-child {
+    --safe-area-bottom-result: calc(var(--safe-area-bottom-base, 0) +  var(--emulate-safe-area-bottom, env(safe-area-inset-bottom, 0)));
+  }
+}
+
+.content-area,
+:not(.content-area) :where(.content, [data-component]) {
+  --space-inline: var(--sp-md);
+  --space-block: var(--sp-md);
+  --content-space-inline: var(--sp-md);
+  --content-space-block: var(--sp-md);
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-block) var(--space-inline);
+}
+
+[data-component] > :not([data-nested-content]):last-child,
+[data-component] [data-nested-content] > :last-child {
+  --margin-bottom: 0;
+}
+/* 
+cant recall what this was for but it causes some issues
+:not(.content-area) > :where(.content, [data-component]) {
+  --content-max-width: 100%;
+}
+*/
+
+.content-area > :where(.content, [data-component]),
+:not(.content-area) :where(.content, [data-component]) {
+  &[data-cc*="spacious"] {
+    --content-space-block: var(--sp-5xl);
+  }
+  &[data-cc*="background: alt"] {
+    background: var(--clr-bg-shade);
+  }
+  &[data-cc*="background: transparent"] {
+    background: transparent; 
+  }
+
+  &[data-cc*="fullwidth background"],
+  &[data-cc*="fullwidth background"] [data-nested-content] {
+    .content-area.with-sidebar & {
+      display: none;
+    }
+    overflow: visible;
+    position: var(--cc-position, relative);
+    z-index: var(--cc-z-index, 1);
+    &::before {
+      content: "";
+      position: absolute;
+      display: inline-block;
+      top: 0;
+      left: 50%;
+      margin-left: -50vw;
+      width: 100vw;
+      height: 100%;
+      z-index: -1;
+      background: inherit;
+    }
+  }
+}
+
+ [data-component][data-cc*="fullwidth background"] [data-nested-content] {
+    padding: var(--content-space-block) var(--content-space-inline);
+    margin-inline: calc(var(--space-block) * -1);
+    &:first-child {
+      margin-top: calc(var(--space-block) * -1);;
+    }
+    &:last-child {
+      margin-bottom: calc(var(--space-block) * -1);
+    }
+ }
+
+.content-area > :where(.content, [data-component]) {
+  :not(.content, [data-component]) + & {
+    margin-top: var(--space-block)
+  }
+
+  margin-inline: calc(var(--space-inline) * -1);
+  padding: var(--content-space-block) var(--content-space-inline);
+  &:first-child,
+  [data-sq-design-area-body-start] + & {
+    margin-top: calc(var(--space-block) * -1);
+  }
+  &:last-child {
+    margin-bottom: calc(var(--space-block) * -1);
+  }
+}
+
+.content-area.with-sidebar {
+  padding-block: 0;
+  > .content-area {
+      padding-inline: 0;
+  }
+  @media (--mq-desktop) {
+    display: flex;
+    gap: var(--design-grid-gap);
+    > .content-area {
+      &:not(.sidebar) {
+        flex: 1;
+      }
+      &.sidebar {
+        /* min-width: 0;
+        flex: 0 0 calc(33% - calc(var(--design-grid-gap) * 2)); */
+        width: calc(33% - calc(var(--design-grid-gap) * 2)); 
+      }
+    }
+  }
+}

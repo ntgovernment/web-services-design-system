@@ -1,0 +1,95 @@
+.side-navigation {
+  background: var(--clr-bg-default);
+  padding: var(--sp-xl);
+}
+
+.side-navigation__back {
+  align-items: center;
+  border-bottom: var(--border-width-lg) solid var(--clr-border-strong-01);
+  color: var(--clr-link-default);
+  display: flex;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h5-size);
+  font-weight: var(--type-h5-weight);
+  line-height: var(--type-h5-lh);
+  letter-spacing: var(--type-h5-ls);
+  gap: var(--sp-xs);
+  padding-bottom: var(--sp-md);
+  text-decoration: none;
+}
+
+.side-navigation__back:hover {
+  color: var(--clr-link-hover);
+}
+
+.side-navigation__back:focus {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+.side-navigation__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.side-navigation__item {
+  border-bottom: var(--border-width-md) solid var(--clr-border-subtle);
+  border-left: var(--border-width-xl) solid transparent;
+}
+
+.side-navigation__item:last-child {
+  border-bottom: none;
+}
+
+.side-navigation__item--current {
+  border-left-color: var(--clr-link-default);
+}
+
+.side-navigation__link {
+  color: var(--clr-link-default);
+  display: block;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+  padding: var(--sp-sm);
+  text-decoration: none;
+}
+
+a.side-navigation__link:hover {
+  color: var(--clr-link-hover);
+  text-decoration: underline;
+}
+
+a.side-navigation__link:focus {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+.side-navigation__link--current {
+  color: var(--clr-text-default);
+  font-weight: var(--type-h6-weight);
+}
+
+.side-navigation__sublist {
+  list-style: none;
+  margin: 0 0 var(--sp-xs);
+  padding: 0 0 0 var(--sp-md);
+}
+
+.side-navigation__link--sub {
+  font-size: var(--type-body-sm-size);
+  padding: var(--sp-xxs) var(--sp-sm);
+}
+
+@media (forced-colors: active) {
+  .side-navigation {
+    border-color: CanvasText;
+  }
+
+  .side-navigation__item--current {
+    border-left-color: CanvasText;
+  }
+}

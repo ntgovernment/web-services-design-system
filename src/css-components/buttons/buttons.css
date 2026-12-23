@@ -1,0 +1,177 @@
+/**
+* VARIANTS
+*
+* Primary:
+*   - `button` (element)
+*   - `.button` (class)
+*   - `[type=submit]` (input - squiz forms uses those)
+*
+* Secondary:
+*   - `button.button-secondary` (element)
+*   - `.button.button-secondary` (class)
+*   - `[type=button]` (input - squiz forms uses those)
+*
+* Tertiary:
+*   - `button.button-tertiary` (element)
+*   - `.button.button-tertiary` (class)
+*   - `[type=reset]` (input - squiz forms uses those)
+*
+* MODIFIERS
+*
+* - `.button-sm`
+* - `:hover` / `.--hover`
+* - `:focus` / `.--focus`
+* - `:active` / `.--active`
+* - `[disabled]` / `.--disabled`
+*
+* NESTED CHILDREN
+*
+* - `i:empty` - assumed to be a font aweson `<i class="fa-*"></i>`
+*/
+.button,
+button,
+:where([type=submit]),
+:where([type=button]),
+:where([type=reset]) {
+    --color: var(--clr-text-inverse);
+    --background-color: var(--clr-action-pirmary);
+    --border-color: var(--clr-action-pirmary);
+    --hover-color: var(--clr-text-inverse);
+    --hover-background-color: var(--clr-action-hover);
+    --hover-border-color: var(--clr-action-hover);
+    
+    &:active,
+    &.--active {
+        --color: var(--clr-text-inverse);
+        --background-color: var(--clr-action-pressed);
+        --border-color: var(--clr-action-pressed);
+    }
+    
+    &[disabled],
+    &.--disabled {
+        pointer-events: none;
+        --color: var(--clr-text-muted);
+        --background-color: var(--clr-action-disabled);
+        --border-color: var(--clr-action-disabled)
+    }
+
+    outline: 0 solid var(--outline-focus-color);
+    &:focus,
+    &.--focus {
+        &:not([disabled]) {
+            outline: var(--outline-focus)
+        }
+    }
+
+    --timing: var(--timing-fast, .15s);
+    --easing: ease-in-out;
+
+    &.button-secondary,
+    &:where([type=button]):not([class*="button"]) {
+        --color: var(--clr-link-default);
+        --background-color: var(--clr-action-secondary);
+        --border-color: var(--clr-border-strong-01);
+        --hover-color: var(--clr-text-inverse);
+        --hover-background-color: var(--clr-action-hover);
+        --hover-border-color: var(--clr-action-hover);
+        
+        &:active,
+        &.--active {
+            --color: var(--clr-text-inverse);
+            --background-color: var(--clr-action-pressed);
+            --border-color: var(--clr-action-pressed);
+        }
+
+        &[disabled],
+        &.--disabled {
+            --color: var(--clr-text-muted);
+            --background-color: var(--clr-action-disabled);
+            --border-color: var(--clr-border-subtle);
+        }
+    }
+
+    &.button-tertiary,
+    &:where([type=reset]):not([class*="button"]) {
+        --color: var(--clr-link-default);
+        --background-color: transparent;
+        --border-color: transparent;
+        --hover-color: var(--clr-link-hover);
+        --hover-background-color: transparent;
+        --hover-border-color: transparent;
+        
+        &:active,
+        &.--active {
+            --color: var(--clr-link-pressed);
+            --background-color: transparent;
+            --border-color: transparent;
+        }
+
+        &[disabled],
+        &.--disabled {
+            --color: var(--clr-text-muted);
+            --background-color: transparent;
+            --border-color: transparent;
+        }
+    }
+
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-xs);
+    padding: var(--sp-md) var(--sp-xl);
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--color);
+    background-color: var(--background-color);
+    transition: 
+        color var(--timing) var(--easing),
+        background-color var(--timing) var(--easing),
+        border-color var(--timing) var(--easing),
+        box-shadow var(--timing) var(--easing),
+        outline var(--timing) var(--easing);
+    border: var(--border-width-md) solid var(--border-color);
+    border-radius: var(--radii-button);
+    font-size: var(--type-button-default-size);
+    font-weight: var(--type-button-default-weight);
+    line-height: var(--type-button-default-lh);
+
+    &.button-sm {
+        font-size: var(--type-button-label-small-size);
+        padding: var(--sp-sm) var(--sp-md);
+    }
+    /**
+    * We assume an empty i is an icon
+    */
+    i:empty {
+        margin: 0;
+        flex-shrink: 0;
+        --size: calc(var(--rem-base) / 20px * 1rem);
+        width: var(--size);
+        height: var(--size);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.button,
+button,
+:is([type=submit], [type=button], [type=reset]),
+:is([type=submit], [type=button], [type=reset])[class*="button"] {
+    &.--hover {
+        --color: var(--hover-color);
+        --background-color: var(--hover-background-color);
+        --border-color: var(--hover-border-color);
+    }
+    @media(hover:hover) {
+        &:hover {
+            --color: var(--hover-color);
+            --background-color: var(--hover-background-color);
+            --border-color: var(--hover-border-color);
+        }
+    }
+}
+

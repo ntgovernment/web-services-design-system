@@ -1,0 +1,81 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "anchor-nav",
+  "displayName": "Anchor Navigation",
+  "description": "In-page \"On this page\" navigation generated from headings in the current content area and rendered only when the current page opts in via sidebar_items metadata.",
+  "icon": {
+    "id": "list_alt",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.0.16",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "MATRIX_API_IDENTIFIER",
+      "required": true
+    }
+  ],
+  "previews": {
+    "default": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/default.data.json"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Heading shown above the generated in-page navigation.",
+            "default": "On this page"
+          },
+          "advanced": {
+            "type": "object",
+            "title": "advanced",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [
+              "hn",
+              "area"
+            ],
+            "properties": {
+              "hn": {
+                "type": "string",
+                "title": "Heading selector",
+                "description": "Heading selector to scan inside the target content area.",
+                "default": "h2"
+              },
+              "area": {
+                "type": "string",
+                "title": "Content area selector",
+                "description": "CSS selector used to find the content area that contains the headings.",
+                "default": ".content-area"
+              }
+            }
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

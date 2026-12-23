@@ -1,0 +1,20 @@
+{
+  "id": "5001",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Business and Industry",
+  "short_name": "business-and-industry",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/business-and-industry",
+  "urls": ["https://example.com/business-and-industry"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "page-description": ["A short description about the topic and what the user expect to find here."]
+  },
+  "child_count": 0
+}

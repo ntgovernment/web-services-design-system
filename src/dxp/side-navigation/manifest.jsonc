@@ -1,0 +1,41 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "side-navigation",
+  "displayName": "Side Navigation",
+  "description": "A section side-nav: a link back to the parent/section page, and a list of its other sub-pages with the current page highlighted.",
+  "icon": {
+    "id": "list_alt",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.3.4",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

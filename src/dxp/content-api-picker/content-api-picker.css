@@ -1,0 +1,7 @@
+[data-component="content-api-picker"] {
+  > details {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    padding: var(--sp-md);
+  }
+}

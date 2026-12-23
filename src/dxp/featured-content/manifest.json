@@ -1,0 +1,142 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "featured-content",
+  "displayName": "Featured Content",
+  "description": "An image beside a heading, body text, and a \"Read more\" link -- the heading and link come from a selected page.",
+  "icon": {
+    "id": "article",
+    "color": {
+      "type": "enum",
+      "value": "green"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.1",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "description": "Select an image.",
+            "format": "matrix-asset-uri",
+            "matrixAssetTypes": [
+              "image"
+            ]
+          },
+          "imagePosition": {
+            "type": "string",
+            "title": "Image position",
+            "description": "Which side the image appears on.",
+            "enum": [
+              "Left",
+              "Right"
+            ],
+            "default": "Right"
+          },
+          "background": {
+            "type": "string",
+            "title": "Background",
+            "description": "Card background colour.",
+            "enum": [
+              "White",
+              "Gray"
+            ],
+            "default": "White"
+          },
+          "border": {
+            "type": "boolean",
+            "title": "Border",
+            "description": "Shows a border around the card.",
+            "default": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "body": {
+            "type": "FormattedText",
+            "title": "Body",
+            "description": "Text shown below the heading.",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "primaryButton": {
+            "type": "object",
+            "title": "Primary button",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "text": {
+                "type": "string",
+                "title": "Button text",
+                "default": "Read more"
+              },
+              "link": {
+                "type": "SquizLink",
+                "title": "Link",
+                "matrixAssetTypes": [
+                  "pageStandard",
+                  "pageContent",
+                  "dataRecord"
+                ]
+              }
+            }
+          },
+          "secondaryButton": {
+            "type": "object",
+            "title": "Secondary button",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "text": {
+                "type": "string",
+                "title": "Button text",
+                "default": ""
+              },
+              "link": {
+                "type": "SquizLink",
+                "title": "Link",
+                "matrixAssetTypes": [
+                  "pageStandard",
+                  "pageContent",
+                  "dataRecord"
+                ]
+              }
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "image",
+          "title"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/5001": {
+      "type": "file",
+      "path": "previews/mocks/image-5001.json"
+    }
+  }
+}

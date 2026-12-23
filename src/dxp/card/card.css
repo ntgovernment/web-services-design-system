@@ -1,0 +1,367 @@
+/* Mobile: one column -- default below. */
+.card-grid {
+  display: grid;
+  gap: var(--sp-xl);
+  grid-template-columns: 1fr;
+}
+
+/* Tablet: two columns */
+@media (--mq-desktop) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: three columns */
+@media (--mq-desktop-lg) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: var(--clr-bg-default);
+  border: var(--border-width-md) solid var(--clr-border-subtle);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease-in-out;
+  width: 100%;
+}
+
+a.card {
+  color: inherit;
+}
+
+.card__image {
+  align-items: center;
+  display: flex;
+  height: 150px;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (--mq-desktop) {
+  .card__image {
+    height: 200px;
+  }
+}
+
+.card__image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+}
+
+/* Display Cards Icons -- cardMode: "Display Cards Icons" -- an icon in
+   .card__image's place, no header (tag/date) or footer (action link) */
+.card__icon {
+  align-items: center;
+  color: var(--clr-link-default);
+  display: flex;
+  /* No token for icon size; matches .mini-card__icon's own convention */
+  font-size: 2rem;
+  padding: var(--sp-xl) var(--sp-xl) 0;
+}
+
+.card:hover .card__icon {
+  color: var(--clr-link-hover);
+}
+
+.card__header {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-sm);
+  justify-content: flex-start;
+  padding: var(--sp-xl) var(--sp-xl) var(--sp-xxs);
+}
+
+.card__tag {
+  background: var(--clr-status-info-bg);
+  color: var(--clr-status-info);
+  font-family: var(--type-tag-font-family);
+  font-size: var(--type-tag-font-size);
+  font-weight: var(--type-tag-font-weight);
+  letter-spacing: var(--type-tag-letter-spacing);
+  line-height: var(--type-tag-line-height);
+  padding: var(--sp-xxs) var(--sp-xs);
+  text-transform: uppercase;
+}
+
+.card__date {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-lh);
+  letter-spacing: var(--type-body-sm-ls);
+  margin-left: auto;
+}
+
+.card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  padding: var(--sp-xl) var(--sp-xl) var(--sp-xxs);
+}
+
+/* When .card__body is the last thing in the card (no .card__footer after it,
+   e.g. News Cards mode, which has no per-card button), its own small
+   --sp-xxs bottom padding becomes the card's actual bottom spacing --
+   not enough on its own. Restore proper spacing whenever nothing follows it. */
+.card__body:last-child {
+  padding-bottom: var(--sp-xl);
+}
+
+.card__title {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h5-size);
+  font-weight: var(--type-h5-weight);
+  line-height: var(--type-h5-lh);
+  letter-spacing: var(--type-h5-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.card__description {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.card__footer {
+  padding: var(--sp-xxs) var(--sp-xl) var(--sp-xl);
+}
+
+.card__action {
+  align-items: center;
+  color: var(--clr-link-default);
+  display: inline-flex;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  gap: var(--sp-xxs);
+}
+
+.card__action-icon {
+  align-items: center;
+  display: inline-flex;
+}
+
+/* Hover: elevate and shift title/action to the link-hover colour */
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card:hover .card__title,
+.card:hover .card__action {
+  color: var(--clr-link-hover);
+}
+
+/* Focus: visible outline around the whole card */
+.card:focus {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .card {
+    border: var(--border-width-md) solid CanvasText;
+  }
+
+  .card:hover {
+    box-shadow: none;
+  }
+}
+
+/* Mini cards -- cardMode: "miniCards" -- manually-authored icon + label link cards */
+.mini-card {
+  align-items: center;
+  background: var(--clr-bg-default);
+  border: var(--border-width-md) solid var(--clr-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  justify-content: center;
+  padding: var(--sp-2xl) var(--sp-xl);
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease-in-out;
+  width: 100%;
+}
+
+a.mini-card {
+  color: inherit;
+}
+
+.mini-card__icon {
+  align-items: center;
+  color: var(--clr-text-emphasis);
+  display: flex;
+  /* No token for icon size; using rem */
+  font-size: 2rem;
+  justify-content: center;
+}
+
+.mini-card__label {
+  color: var(--clr-link-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+}
+
+.mini-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.mini-card:hover .mini-card__label {
+  color: var(--clr-link-hover);
+}
+
+.mini-card:focus {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .mini-card {
+    border: var(--border-width-md) solid CanvasText;
+  }
+
+  .mini-card:hover {
+    box-shadow: none;
+  }
+}
+
+/* Homepage cards -- cardMode: "Homepage Cards" -- icon + title + dotted divider + description, no surrounding box */
+.homepage-card {
+  color: inherit;
+  display: block;
+  margin: calc(var(--sp-md) * -1);
+  padding: var(--sp-md);
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+  width: calc(100% + var(--sp-md) * 2);
+}
+
+.homepage-card:hover {
+  background-color: var(--clr-bg-shade);
+}
+
+.homepage-card__title {
+  color: var(--clr-link-default);
+  font-family: var(--type-font-family-default);
+  /* No token for 22px; matches the reference's measured heading size */
+  font-size: 1.375rem;
+  font-weight: var(--type-h4-weight);
+  line-height: var(--type-h4-lh);
+  letter-spacing: var(--type-h4-ls);
+  margin: 0;
+}
+
+.homepage-card__title i {
+  margin-right: var(--sp-xs);
+}
+
+.homepage-card__divider {
+  border-top: var(--border-width-lg) dotted var(--clr-border-subtle);
+  margin: var(--sp-sm) 0;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.homepage-card__description {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.homepage-card:hover .homepage-card__title {
+  color: var(--clr-link-hover);
+}
+
+.homepage-card:hover .homepage-card__divider {
+  border-top-color: var(--clr-link-hover);
+}
+
+.homepage-card:focus {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .homepage-card__divider {
+    border-top-color: CanvasText;
+  }
+}
+
+/* Optional section wrapper (heading + View all button) around any card
+   mode's .card-grid -- layoutOptions.showSectionHeader, on by default for
+   News Cards only. See card.spec.md assumption 20. */
+.card-section__header {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-md);
+  justify-content: space-between;
+  margin-bottom: var(--sp-xl);
+}
+
+.card-section__title {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h3-size);
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-lh);
+  letter-spacing: var(--type-h3-ls);
+  margin: 0;
+}
+
+/* Per-card header row -- fixed icon + fixed "News" tag (not per-item, unlike .card__tag), date right-aligned */
+.news-card__header {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-xs);
+  padding: var(--sp-xl) var(--sp-xl) var(--sp-sm);
+}
+
+.news-card__date {
+  color: var(--clr-link-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  letter-spacing: var(--type-body-default-ls);
+  margin-left: auto;
+}
+
+.news-card__divider {
+  border-top: var(--border-width-md) solid var(--clr-border-subtle);
+  margin: 0 var(--sp-xl);
+}
+
+@media (forced-colors: active) {
+  .news-card__divider {
+    border-top-color: CanvasText;
+  }
+}

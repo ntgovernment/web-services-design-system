@@ -1,0 +1,168 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "banner",
+  "displayName": "Banner",
+  "description": "Large page-header banner for home and landing pages, with title, description, CTA, breadcrumbs, and a links panel.",
+  "icon": {
+    "id": "wallpaper",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.6.22",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "'Primary' is dark; 'secondary' is light with a divider.",
+            "enum": ["primary", "secondary"],
+            "default": "primary"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Main heading.",
+            "default": "Page title",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Short text below the title.",
+            "default": "Optional short description of the page goal",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "descriptionLink": {
+            "type": "SquizLink",
+            "title": "Description link",
+            "description": "Inline link at the end of the description. Blank hides it."
+          },
+          "cta": {
+            "type": "SquizLink",
+            "title": "Call to action button",
+            "description": "Blank hides the button."
+          },
+          "ctaVariant": {
+            "type": "string",
+            "title": "CTA style",
+            "description": "Button style.",
+            "enum": ["primary", "secondary", "tertiary"],
+            "default": "secondary"
+          },
+          "secondaryCta": {
+            "type": "SquizLink",
+            "title": "Second call to action button",
+            "description": "Blank hides it. Only shown alongside the first CTA when there's no links panel."
+          },
+          "secondaryCtaVariant": {
+            "type": "string",
+            "title": "Second CTA style",
+            "description": "Button style.",
+            "enum": ["primary", "secondary", "tertiary"],
+            "default": "secondary"
+          },
+          "linksHeading": {
+            "type": "string",
+            "title": "Links heading",
+            "description": "Heading for the links panel. Omit to hide it.",
+            "enum": ["Popular", "Featured", "Related"],
+            "default": "Popular"
+          },
+          "links": {
+            "type": "array",
+            "title": "Links",
+            "description": "Links panel items (up to 10). Boxed pills on primary, a list on secondary.",
+            "items": {
+              "type": "SquizLink",
+              "title": "Link"
+            }
+          },
+          "breadcrumbs": {
+            "type": "array",
+            "title": "Breadcrumbs",
+            "description": "Full breadcrumb trail. Mark the last item isCurrent. Overrides the label/href shortcut.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Label",
+                  "ui:metadata": {
+                    "inlineEditable": true
+                  }
+                },
+                "href": {
+                  "type": "string",
+                  "title": "URL"
+                },
+                "isCurrent": {
+                  "type": "boolean",
+                  "title": "Is current page"
+                }
+              },
+              "required": ["label"]
+            },
+            "default": []
+          },
+          "label": {
+            "type": "string",
+            "title": "Breadcrumb label",
+            "description": "Shortcut for a simple 2-crumb trail (e.g. 'Home'). Ignored if breadcrumbs is set.",
+            "default": "",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "href": {
+            "type": "string",
+            "title": "Breadcrumb URL",
+            "description": "URL for the breadcrumb label shortcut.",
+            "default": ""
+          },
+          "visibilityOptions": {
+            "type": "object",
+            "title": "Visibility options",
+            "description": "Show or hide the call to action button(s) and the decorative SVG logo.",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "showCta": {
+                "type": "boolean",
+                "title": "Show call to action button(s)",
+                "default": true
+              },
+              "showDecorative": {
+                "type": "boolean",
+                "title": "Show decorative SVG logo",
+                "default": true
+              }
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": ["title"]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

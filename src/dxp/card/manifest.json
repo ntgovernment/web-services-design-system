@@ -1,0 +1,216 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "card",
+  "displayName": "Card",
+  "description": "A responsive grid of cards generated from selected Squiz assets and/or a picked parent/folder asset. Choose Display Cards for full content cards, Display Cards Icons for bordered icon + title + description cards, Homepage Cards for icon + title + description links, Mini Cards for small icon + label links, or News Cards for a dated news section with a heading and View all button.",
+  "icon": {
+    "id": "web_stories",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.5.38",
+  "mainFunction": "main",
+  "environment": [
+    {
+      "name": "CONTENT_API_URL",
+      "required": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "cardMode": {
+            "type": "string",
+            "title": "Card mode",
+            "description": "How the selected assets are displayed.",
+            "enum": [
+              "Display Cards",
+              "Display Cards Icons",
+              "Homepage Cards",
+              "Mini Cards",
+              "News Cards"
+            ],
+            "default": "Display Cards",
+            "ui:metadata": {
+              "quickOption": true
+            }
+          },
+          "assets": {
+            "type": "array",
+            "title": "Cards",
+            "description": "Select the assets to use as cards.",
+            "items": {
+              "type": "string",
+              "format": "matrix-asset-uri"
+            },
+            "matrixAssetTypes": ["pageStandard", "pageContent", "dataRecord"],
+            "default": []
+          },
+          "parentAsset": {
+            "type": "string",
+            "title": "Parent",
+            "description": "Select a folder or parent asset to include all of its children as cards.",
+            "format": "matrix-asset-uri",
+            "matrixAssetTypes": ["folder", "pageStandard", "pageContent"]
+          },
+          "visibilityOptions": {
+            "type": "object",
+            "title": "Visibility options",
+            "description": "Show or hide fields across all cards. Applies to Display Cards and News Cards; no effect in Display Cards Icons, Homepage Cards, or Mini Cards. \"Find out more\" link only applies to Display Cards.",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "showImage": {
+                "type": "boolean",
+                "title": "Show image",
+                "default": true
+              },
+              "showTags": {
+                "type": "boolean",
+                "title": "Show tags",
+                "default": true
+              },
+              "showDate": {
+                "type": "boolean",
+                "title": "Show date",
+                "default": true
+              },
+              "showDescription": {
+                "type": "boolean",
+                "title": "Show description",
+                "default": true
+              },
+              "showActionLink": {
+                "type": "boolean",
+                "title": "Show \"Find out more\" link",
+                "default": true
+              }
+            }
+          },
+          "layoutOptions": {
+            "type": "object",
+            "title": "Layout options",
+            "description": "Heading and \"view all\" button above the grid.",
+            "ui:metadata": {
+              "collapsedByDefault": true
+            },
+            "required": [],
+            "properties": {
+              "showSectionHeading": {
+                "type": "boolean",
+                "title": "Show heading"
+              },
+              "sectionHeading": {
+                "type": "string",
+                "title": "Heading",
+                "default": "What we are doing",
+                "ui:metadata": {
+                  "inlineEditable": true
+                }
+              },
+              "showViewAllButton": {
+                "type": "boolean",
+                "title": "Show \"View all\" button"
+              },
+              "viewAllButton": {
+                "type": "SquizLink",
+                "title": "\"View all\" button"
+              }
+            }
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": ["cardMode"]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ],
+  "mockedUris": {
+    "matrix-asset://ntg/1001": {
+      "type": "file",
+      "path": "previews/mocks/page-1001.json"
+    },
+    "matrix-asset://ntg/1002": {
+      "type": "file",
+      "path": "previews/mocks/image-1002.json"
+    },
+    "matrix-asset://ntg/1003": {
+      "type": "file",
+      "path": "previews/mocks/page-1003.json"
+    },
+    "matrix-asset://ntg/1004": {
+      "type": "file",
+      "path": "previews/mocks/image-1004.json"
+    },
+    "matrix-asset://ntg/3101": {
+      "type": "file",
+      "path": "previews/mocks/mini-card-3101.json"
+    },
+    "matrix-asset://ntg/3102": {
+      "type": "file",
+      "path": "previews/mocks/mini-card-3102.json"
+    },
+    "matrix-asset://ntg/3103": {
+      "type": "file",
+      "path": "previews/mocks/mini-card-3103.json"
+    },
+    "matrix-asset://ntg/2101": {
+      "type": "file",
+      "path": "previews/mocks/homepage-card-2101.json"
+    },
+    "matrix-asset://ntg/2102": {
+      "type": "file",
+      "path": "previews/mocks/homepage-card-2102.json"
+    },
+    "matrix-asset://ntg/2103": {
+      "type": "file",
+      "path": "previews/mocks/homepage-card-2103.json"
+    },
+    "matrix-asset://ntg/2104": {
+      "type": "file",
+      "path": "previews/mocks/homepage-card-2104.json"
+    },
+    "matrix-asset://ntg/2105": {
+      "type": "file",
+      "path": "previews/mocks/homepage-card-2105.json"
+    },
+    "matrix-asset://ntg/4101": {
+      "type": "file",
+      "path": "previews/mocks/news-card-4101.json"
+    },
+    "matrix-asset://ntg/4102": {
+      "type": "file",
+      "path": "previews/mocks/news-card-4102.json"
+    },
+    "matrix-asset://ntg/4103": {
+      "type": "file",
+      "path": "previews/mocks/news-card-4103.json"
+    },
+    "matrix-asset://ntg/6101": {
+      "type": "file",
+      "path": "previews/mocks/display-card-icon-6101.json"
+    },
+    "matrix-asset://ntg/6102": {
+      "type": "file",
+      "path": "previews/mocks/display-card-icon-6102.json"
+    },
+    "matrix-asset://ntg/6103": {
+      "type": "file",
+      "path": "previews/mocks/display-card-icon-6103.json"
+    }
+  }
+}

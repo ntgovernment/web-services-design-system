@@ -1,0 +1,16 @@
+.ntg-forms {
+    fieldset {
+        border: 1px solid var(--clr-border-subtle);
+        margin: 0;
+        padding: var(--sp-md);
+    }
+
+    legend {
+        color: var(--clr-text-muted);
+    }
+
+    abbr[title="required"] {
+        text-decoration: none;
+        color: var(--clr-status-warning)
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "breadcrumb",
+  "displayName": "Breadcrumb",
+  "description": "Automatic breadcrumb trail (Home > ... > current page) derived from the current page's URL. Nothing to select -- truncated to the 3 closest levels to the current page.",
+  "icon": {
+    "id": "navigate_next",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.1.7",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "containerModifiers": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+/* [data-component="accordion"] {
+  width: 100%;
+} */
+
+.accordion__header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--sp-md);
+}
+
+.accordion__items {
+  border-top: var(--border-width-md) solid var(--clr-border-subtle);
+}
+
+.accordion-item {
+  border-bottom: var(--border-width-md) solid var(--clr-border-subtle);
+}
+
+.accordion-item__trigger {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--clr-link-default);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-h4-size);
+  font-weight: var(--type-h4-weight);
+  justify-content: space-between;
+  letter-spacing: var(--type-h4-ls);
+  line-height: var(--type-h4-lh);
+  padding: var(--sp-lg) var(--sp-xl);
+  text-align: left;
+  transition: background-color 0.2s ease; /* No timing/easing token defined in this project yet */
+  width: 100%;
+}
+
+.accordion-item__trigger:hover {
+  background-color: var(--clr-bg-shade);
+}
+
+.accordion-item__trigger:focus-visible {
+  background-color: var(--clr-bg-shade);
+  outline: var(--border-width-lg) solid var(--clr-focus-focus);
+  outline-offset: calc(var(--border-width-lg) * -1);
+}
+
+/* Explicit pointer-click override; see suppressRingIfPointerClick in accordion.js */
+.accordion-item__trigger[data-suppress-focus-ring]:focus-visible {
+  outline: none;
+}
+
+.accordion-item__title {
+  flex: 1;
+  padding-right: var(--sp-md);
+}
+
+.accordion-item__icon {
+  align-items: center;
+  color: var(--clr-link-default);
+  display: flex;
+  flex-shrink: 0;
+  height: 24px;
+  justify-content: center;
+  transition: transform 0.2s ease; /* No timing/easing token defined in this project yet */
+  width: 24px;
+}
+
+.accordion-item__trigger[aria-expanded='true'] .accordion-item__icon {
+  transform: rotate(180deg);
+}
+
+.accordion-item__panel {
+  overflow: hidden;
+}
+
+.accordion-item__panel[hidden] {
+  display: none;
+}
+
+.accordion-item__content {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  line-height: var(--type-body-default-lh);
+  padding: 0 var(--sp-xl) var(--sp-xl) var(--sp-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-item__trigger,
+  .accordion-item__icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .accordion-item__trigger:focus-visible {
+    outline: 2px solid ButtonText;
+  }
+}

@@ -1,0 +1,13 @@
+/* @custom-media --mq-mobile (min-width: 0); */
+
+@custom-media --mq-tablet (min-width: 576px);
+/* @custom-media --mq-min-width-sm (min-width: 576px); */
+
+@custom-media --mq-desktop (min-width: 768px);
+/* @custom-media --mq-min-width-md (min-width: 768px); */
+
+@custom-media --mq-desktop-lg (min-width: 992px);
+/* @custom-media --mq-min-width-lg (min-width: 992px); */
+
+@custom-media --mq-desktop-xl (min-width: 1440px);
+/* @custom-media --mq-min-width-xl (min-width: 1440px); */

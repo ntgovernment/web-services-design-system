@@ -1,0 +1,13 @@
+{
+  "listMode": "Topics",
+  "topicSource": "matrix-asset://ntg/5001",
+  "linkSources": [
+    "matrix-asset://ntg/5301",
+    "matrix-asset://ntg/5302"
+  ],
+  "visibilityOptions": {
+    "showDescription": false,
+    "showActionLink": false,
+    "showItemDescription": false
+  }
+}

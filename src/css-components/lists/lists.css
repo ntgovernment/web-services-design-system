@@ -1,0 +1,91 @@
+ul, ol {
+    --list-gutter: 1.5rem;
+    --list-marker-color: var(--clr-text-emphasis);
+    margin: 0 0 var(--margin-bottom, var(--sp-md)) 0;
+    padding: 0 0 0 var(--list-gutter);
+}
+
+ul, ol {
+    &.unstyled-list {
+        --list-gutter: 0;
+        list-style-type: none;
+    }
+}
+
+ul ul,
+ul ol,
+ol ol,
+ol ul {
+    margin-left: -.5rem;
+}
+
+ul {
+    list-style-type: disc;
+    ::marker {
+        color: var(--list-marker-color);
+    }
+    ul {
+        list-style-type: circle;
+    }
+}
+
+ol {
+    list-style-type: decimal;
+    ::marker {
+        color: var(--list-marker-color);
+    }
+    > li > ol {
+        list-style-type: lower-alpha;
+        > li > ol {
+            list-style-type: lower-roman;
+        }
+    }
+}
+
+li {
+    margin: 0;
+    padding: 0;
+    text-align: match-parent;
+}
+
+ul.clean-list,
+ul.clean-list ul,
+ul.clean-list ol {
+    list-style-type: none;
+    padding-left: 0;
+    li {
+        padding-left: var(--list-gutter);
+        &::before {
+            content: "•";
+            color: var(--list-marker-color);
+            margin: 0 .5rem 0 -1rem;
+        }
+    }
+}
+
+ol.clean-list,
+ol.clean-list ol,
+ol.clean-list ul {
+    list-style-type: none;
+    padding: 0;
+    counter-reset: decimal-places;
+    li {
+        padding-left: var(--list-gutter);
+        counter-increment: decimal-places;
+        &::before {
+            content: counters(decimal-places, ".") " ";
+            color: var(--list-marker-color);
+            margin: 0 .5rem 0 -1rem;
+        }   
+    }
+}
+
+ul.clean-list ul,
+ol.clean-list ul {
+    margin-left: -.5rem;
+}
+
+ul.clean-list ol,
+ol.clean-list ol {
+    margin-left: -.25rem;
+}

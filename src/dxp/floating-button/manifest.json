@@ -1,0 +1,62 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json#",
+  "namespace": "ntg",
+  "name": "floating-button",
+  "displayName": "Floating Button",
+  "description": "A floating call-to-action button pinned to the bottom-left of the viewport -- a link when a destination is set, otherwise a plain button.",
+  "icon": {
+    "id": "architecture",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "type": "edge",
+  "version": "0.2.11",
+  "mainFunction": "main",
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Text shown inside the button.",
+            "default": "Label",
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          },
+          "link": {
+            "type": "SquizLink",
+            "title": "Link (optional)",
+            "description": "Destination link. Renders as a link when set, otherwise a plain button."
+          },
+          "ariaLabel": {
+            "type": "string",
+            "title": "Accessible label override",
+            "description": "Accessible name override. Defaults to the visible label."
+          },
+          "landmarkLabel": {
+            "type": "string",
+            "title": "Landmark label",
+            "description": "Accessible label for the button's landmark region.",
+            "default": "Floating action button"
+          },
+          "componentCustomisation": {
+            "$include": "../_utils/layout.properties.json#/componentCustomisation"
+          }
+        },
+        "required": [
+          "label"
+        ]
+      },
+      "output": {
+        "responseType": "html"
+      }
+    }
+  ]
+}

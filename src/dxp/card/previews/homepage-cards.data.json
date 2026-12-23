@@ -1,0 +1,10 @@
+{
+  "cardMode": "Homepage Cards",
+  "assets": [
+    "matrix-asset://ntg/2101",
+    "matrix-asset://ntg/2102",
+    "matrix-asset://ntg/2103",
+    "matrix-asset://ntg/2104",
+    "matrix-asset://ntg/2105"
+  ]
+}

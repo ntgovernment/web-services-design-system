@@ -1,0 +1,14 @@
+{
+  "variant": "secondary",
+  "title": "Community Consultation Opens for Major Project",
+  "description": "Residents are invited to provide feedback on proposed infrastructure improvements in the greater Darwin area.",
+  "descriptionLink": { "text": "Read the full announcement", "url": "#" },
+  "cta": { "text": "Have your say", "url": "#" },
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Bus timetables and maps", "url": "#" },
+    { "text": "Check your rego", "url": "#" }
+  ],
+  "label": "Home",
+  "href": "/"
+}

@@ -1,0 +1,11 @@
+{
+  "variant": "primary",
+  "title": "Manually-Typed Links",
+  "description": "The CTA and every panel link below are manually-typed URLs (no assetId), not Asset Tree picks.",
+  "cta": { "text": "Manual CTA link", "url": "https://example.com/manual-cta-url" },
+  "linksHeading": "Popular",
+  "links": [
+    { "text": "Manual link one", "url": "https://example.com/manual-link-one" },
+    { "text": "Manual link two", "url": "https://example.com/manual-link-two" }
+  ]
+}

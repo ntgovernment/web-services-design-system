@@ -1,0 +1,22 @@
+{
+  "id": "6102",
+  "type": "pageStandard",
+  "type_name": "Standard Page",
+  "version": "1.0.0",
+  "name": "Icon card title 2",
+  "short_name": "icon-card-title-2",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-01-05T09:00:00Z", "user_id": "1" },
+  "url": "https://example.com/icon-card-title-2",
+  "urls": ["https://example.com/icon-card-title-2"],
+  "attributes": {},
+  "additional": {},
+  "metadata": {
+    "content-cardIcon": ["book-open"],
+    "content-cardTitle": ["Icon card title 2 that wraps onto a second line"],
+    "content-cardDescription": ["Placeholder description text. Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."]
+  },
+  "child_count": 0
+}

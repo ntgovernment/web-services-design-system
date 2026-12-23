@@ -1,0 +1,92 @@
+[data-component="in-page-alert"] {
+  align-items: stretch;
+  background: var(--clr-bg-default);
+  border: var(--border-width-md) solid var(--in-page-alert-color);
+  border-left-width: var(--border-width-xxl);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.in-page-alert--info {
+  --in-page-alert-color: var(--clr-status-info);
+}
+
+.in-page-alert--success {
+  --in-page-alert-color: var(--clr-status-success);
+}
+
+.in-page-alert--warning {
+  --in-page-alert-color: var(--clr-status-warning);
+}
+
+.in-page-alert--danger {
+  --in-page-alert-color: var(--clr-status-danger);
+}
+
+.in-page-alert__content {
+  flex: 1 1 0;
+}
+
+.in-page-alert__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--sp-md);
+  justify-content: flex-start;
+}
+
+.in-page-alert__icon {
+  align-items: center;
+  color: var(--in-page-alert-color);
+  display: flex;
+  flex-shrink: 0;
+  height: var(--sp-2xl);
+  justify-content: center;
+  width: var(--sp-2xl);
+}
+
+.in-page-alert__icon svg {
+  height: 24px;
+  width: 24px;
+}
+
+.in-page-alert__text {
+  align-items: flex-start;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  justify-content: flex-start;
+}
+
+.in-page-alert__title {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-desktop-h5-size);
+  font-weight: var(--type-desktop-h5-weight);
+  line-height: var(--type-desktop-h5-lh);
+  letter-spacing: var(--type-desktop-h5-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.in-page-alert__message {
+  color: var(--clr-text-default);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-desktop-body-default-size);
+  font-weight: var(--type-desktop-body-default-weight);
+  line-height: var(--type-desktop-body-default-lh);
+  letter-spacing: var(--type-desktop-body-default-ls);
+  margin: 0;
+  word-wrap: break-word;
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  [data-component="in-page-alert"] {
+    border: 2px solid;
+  }
+
+  .in-page-alert__border {
+    background: CanvasText;
+  }
+}

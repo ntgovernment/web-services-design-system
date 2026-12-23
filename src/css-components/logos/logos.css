@@ -1,0 +1,8 @@
+
+.logo__ntg-primary {
+    background: var(--logo-color, #000) !important;
+    mask: url(./ntg-primary.svg);
+    min-width: 160px;
+    aspect-ratio: 160/57;
+    mask-size: cover;
+}

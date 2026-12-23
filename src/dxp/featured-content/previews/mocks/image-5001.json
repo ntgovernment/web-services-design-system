@@ -1,0 +1,23 @@
+{
+  "id": "5001",
+  "type": "image",
+  "type_name": "Image",
+  "version": "1.0.0",
+  "name": "Placeholder image",
+  "short_name": "placeholder-image",
+  "status": { "id": 32, "code": "live", "name": "Live" },
+  "created": { "date": "2025-01-10T09:00:00Z", "user_id": "1" },
+  "updated": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "published": { "date": "2025-02-17T09:00:00Z", "user_id": "1" },
+  "url": "https://picsum.photos/id/1039/900/700",
+  "urls": ["https://picsum.photos/id/1039/900/700"],
+  "alt": "Placeholder image",
+  "attributes": {},
+  "additional": {},
+  "metadata": {},
+  "imageVariations": {
+    "original": { "url": "https://picsum.photos/id/1039/900/700", "width": 900, "height": 700 },
+    "small": [{ "url": "https://picsum.photos/id/1039/320/240", "width": 320, "height": 240 }]
+  },
+  "child_count": 0
+}

@@ -1,0 +1,1250 @@
+.ntg-header {
+  --background: var(--clr-bg-dark);
+  --padding-block: 0px;
+  /**
+  * this will be used to calculate 
+  * --safe-area-top-result externally in layout.css
+  */
+  --safe-area-top-base: var(--padding-block);
+  background: var(--background);
+  color: var(--clr-text-inverse);
+  position: relative;
+  padding-top: var(--safe-area-top-result, var(--padding-block));
+  padding-bottom: var(--padding-block);
+  /**
+  * width for minimal flex content
+  * maix control comes from layout css for components
+  */
+  width: 100%;
+}
+
+.ntg-header__bar {
+  background: var(--clr-bg-dark);
+}
+
+.ntg-header__container {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-lg);
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.ntg-header__primary {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-sm);
+  min-width: 0;
+}
+
+.ntg-header__brand {
+  align-items: center;
+  color: var(--clr-text-inverse);
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.ntg-header__brand-group {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sp-md);
+  min-width: 0;
+}
+
+.ntg-header__brand--agency-internet {
+  gap: var(--sp-md);
+}
+
+.ntg-header__logo-image {
+  display: block;
+  height: auto;
+  max-height: 3.5rem;
+  width: auto;
+}
+
+.ntg-header__logo-image--agency {
+  max-height: 2.5rem;
+}
+
+.ntg-header__logo-space {
+  display: block;
+  height: 2.5rem;
+  width: 9.5rem;
+}
+
+.ntg-header__logo-image--mono {
+  max-height: 3rem;
+}
+
+.ntg-header__logo-text {
+  color: var(--clr-text-inverse);
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-bold-size);
+  font-weight: var(--type-body-default-bold-weight);
+  letter-spacing: var(--type-body-default-bold-ls);
+  line-height: var(--type-body-default-bold-lh);
+  text-transform: uppercase;
+}
+
+.ntg-header--nt-gov-au .ntg-header__logo-text {
+  font-size: var(--type-desktop-h2-size, 1.25rem);
+  font-weight: var(--type-desktop-h2-weight, 500);
+  letter-spacing: var(--type-desktop-h2-ls, 0);
+  line-height: var(--type-desktop-h2-lh, 1.2);
+}
+
+.ntg-header__brand-text-fallback {
+  display: none;
+}
+
+.ntg-header__menu-toggle,
+.ntg-header__search-toggle,
+.ntg-header__panel-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--clr-text-inverse);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 2.75rem;
+  justify-content: center;
+  padding: 0;
+  width: 2.75rem;
+}
+
+.ntg-header__menu-toggle:focus-visible,
+.ntg-header__search-toggle:focus-visible,
+.ntg-header__panel-close:focus-visible {
+  outline: var(--outline-focus);
+  outline-offset: 2px;
+}
+
+.ntg-header__button-icon {
+  align-items: center;
+  display: inline-flex;
+  line-height: 1;
+}
+
+.ntg-header__button-icon svg {
+  display: block;
+}
+
+.ntg-header__menu-toggle,
+.ntg-header__search-toggle,
+.ntg-header__menu-panel,
+.ntg-header__search-panel {
+  display: none;
+}
+
+.ntg-header__agency-link {
+  color: var(--clr-text-inverse);
+  min-width: 0;
+  text-decoration: none;
+}
+
+.ntg-header__agency-separator {
+  align-self: stretch;
+  border-left: var(--border-width-md) solid rgba(255, 255, 255, 0.8);
+  flex: 0 0 auto;
+}
+
+.ntg-header__agency-link:hover,
+.ntg-header__agency-link:focus-visible {
+  color: var(--clr-link-inverse-hover);
+  text-decoration: none;
+}
+
+.ntg-header__brand:hover,
+.ntg-header__brand:focus-visible,
+.ntg-header__brand:focus,
+.ntg-header__brand:active,
+.ntg-header__agency-link:hover,
+.ntg-header__agency-link:focus-visible,
+.ntg-header__agency-link:focus,
+.ntg-header__agency-link:active {
+  background: transparent;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.ntg-header__agency-name {
+  display: inline-block;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-heading-h5-size);
+  font-weight: var(--type-body-default-bold-weight);
+  line-height: var(--type-heading-h5-lh);
+}
+
+.ntg-header__actions {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--sp-lg);
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.ntg-header__nav {
+  flex: 0 1 auto;
+}
+
+.ntg-header__nav-list {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ntg-header__nav-item {
+  display: inline-flex;
+}
+
+.ntg-header__nav-link {
+  align-items: center;
+  color: var(--clr-link-inverse);
+  display: inline-flex;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  gap: var(--sp-xxs);
+  line-height: var(--type-body-sm-lh);
+  text-decoration: none;
+}
+
+.ntg-header__nav-link:hover,
+.ntg-header__nav-link:focus-visible {
+  color: var(--clr-link-inverse-hover);
+  text-decoration: underline;
+}
+
+.ntg-header__nav-text {
+  white-space: nowrap;
+}
+
+.ntg-header__search {
+  display: block;
+  flex: 0 1 17rem;
+  margin: 0;
+  min-width: 17rem;
+}
+
+.ntg-header__search-group {
+  align-items: stretch;
+  background: var(--clr-bg-default);
+  border: var(--border-width-md) solid var(--clr-bg-default);
+  display: flex;
+  min-height: 2.625rem;
+}
+
+.ntg-header__search-group:focus-within {
+  border-color: var(--clr-focus-focus);
+}
+
+.ntg-header__search-label {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.ntg-header__search-input {
+  background: var(--clr-bg-default);
+  border: 0;
+  color: var(--clr-text-default);
+  flex: 1 1 auto;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-lh);
+  min-width: 0;
+  outline: 0;
+  padding: var(--sp-xs) var(--sp-sm);
+}
+
+.ntg-header__search-input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.ntg-header__search-button {
+  align-items: center;
+  background: var(--clr-bg-accent);
+  border: 0;
+  color: var(--clr-text-inverse);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 2.625rem;
+  justify-content: center;
+  padding: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-button {
+  background: #c33826;
+  gap: 10px;
+  height: 48px;
+  padding: 12px 13px;
+  width: 50px;
+}
+
+.ntg-header--agency-internet .ntg-header__search-button {
+  background: #c33826;
+  gap: 10px;
+  height: 48px;
+  padding: 12px 13px;
+  width: 50px;
+}
+
+.ntg-header__search-button:hover,
+.ntg-header__search-button:focus-visible {
+  background: var(--clr-bg-accent-alt);
+}
+
+.ntg-header--nt-gov-au
+  .ntg-header__search-group:focus-within
+  .ntg-header__search-button,
+.ntg-header--nt-gov-au
+  .ntg-header__search-group:focus-within
+  .ntg-header__search-button:hover,
+.ntg-header--nt-gov-au
+  .ntg-header__search-group:focus-within
+  .ntg-header__search-button:focus-visible {
+  background: var(--clr-bg-dark);
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-group {
+  border: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__search-group {
+  border: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-group:focus-within {
+  outline: 4px solid var(--clr-focus-focus, #ec8c58);
+  outline-offset: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__search-group:focus-within {
+  outline: 4px solid var(--clr-focus-focus, #ec8c58);
+  outline-offset: 0;
+}
+
+.ntg-header__search-icon {
+  align-items: center;
+  display: inline-flex;
+  line-height: 1;
+}
+
+.ntg-header__search-icon svg {
+  display: block;
+}
+
+.ntg-header__search--panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.ntg-header__search-group--panel {
+  border-color: var(--clr-bg-accent);
+}
+
+.ntg-header__search-panel[hidden],
+.ntg-header__menu-panel[hidden] {
+  display: none;
+}
+
+.ntg-header__search-panel-inner {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-sm);
+  margin: 0 auto;
+  max-width: 1168px;
+}
+
+.ntg-header__panel-close--search {
+  flex-shrink: 0;
+}
+
+.ntg-header__menu-nav {
+  width: 100%;
+}
+
+.ntg-header__menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ntg-header__menu-link {
+  color: var(--clr-text-inverse);
+  display: inline-flex;
+  font-family: var(--type-font-family-default);
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  line-height: var(--type-body-default-lh);
+  text-decoration: none;
+}
+
+.ntg-header__menu-link:hover,
+.ntg-header__menu-link:focus-visible {
+  color: var(--clr-link-inverse-hover);
+  text-decoration: underline;
+}
+
+.ntg-header--agency-internet .ntg-header__brand-group {
+  gap: 0;
+  min-height: 61px;
+}
+
+.ntg-header--agency-internet .ntg-header__bar {
+  min-height: 4.5rem;
+}
+
+.ntg-header--agency-internet .ntg-header__container,
+.ntg-header--agency-internet .ntg-header__search-panel-inner {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.ntg-header--agency-internet .ntg-header__container {
+  height: 4.5rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__primary {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-link {
+  color: var(--clr-text-inverse);
+  text-decoration: none;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-separator {
+  align-self: center;
+  border-left: var(--border-width-sm) solid rgba(255, 255, 255, 0.8);
+  flex: 0 0 auto;
+  height: 57.04px;
+  margin-left: 0;
+  margin-right: 0;
+  width: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-name {
+  display: flex;
+  flex-direction: column;
+  font-family: "Lato", var(--type-font-family-default);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--clr-text-inverse);
+  letter-spacing: 0;
+  line-height: 1.4rem;
+  padding: 0 1rem;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-name-prefix {
+  display: block;
+  font-family: "Lato", var(--type-font-family-default);
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: inherit;
+  margin: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-name-rest {
+  display: block;
+  font-family: "Lato", var(--type-font-family-default);
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: inherit;
+  margin: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__actions {
+  flex: 0 0 auto;
+}
+
+.ntg-header--agency-internet .ntg-header__nav {
+  display: none;
+}
+
+.ntg-header--agency-internet .ntg-header__search {
+  flex: 0 0 296px;
+  max-width: 296px;
+  min-width: 296px;
+}
+
+.ntg-header--agency-internet .ntg-header__search-group {
+  box-sizing: border-box;
+  height: 48px;
+  max-height: 48px;
+  min-height: 48px;
+  overflow: hidden;
+}
+
+.ntg-header--agency-internet .ntg-header__search-input {
+  box-sizing: border-box;
+  height: 48px;
+  max-height: 48px;
+  margin: 0;
+  min-height: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__search-button {
+  box-sizing: border-box;
+  border: 0;
+  box-shadow: none;
+  flex: 0 0 50px;
+  margin: 0;
+}
+
+.ntg-header--agency-internet .ntg-header__search-toggle,
+.ntg-header--agency-internet .ntg-header__search-panel {
+  display: none;
+}
+
+.ntg-header--nt-gov-au .ntg-header__bar {
+  min-height: 5.875rem;
+}
+
+.ntg-header--nt-gov-au .ntg-header__container,
+.ntg-header--nt-gov-au .ntg-header__search-panel-inner {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__container {
+  height: 5.875rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__actions {
+  align-self: stretch;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav {
+  height: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-list {
+  align-items: stretch;
+  height: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-item {
+  align-items: stretch;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-link {
+  display: inline-flex;
+  height: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-link::before {
+  background: transparent;
+  content: "";
+  inset: 0 calc(var(--sp-lg) / -2);
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-link:hover,
+.ntg-header--nt-gov-au .ntg-header__nav-link:focus-visible,
+.ntg-header--nt-gov-au .ntg-header__nav-link:active {
+  color: var(--clr-text-inverse);
+  text-decoration: none;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-link:hover::before,
+.ntg-header--nt-gov-au .ntg-header__nav-link:focus-visible::before,
+.ntg-header--nt-gov-au .ntg-header__nav-link:active::before {
+  background: #c84c01;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-toggle,
+.ntg-header--nt-gov-au .ntg-header__panel-close--search,
+.ntg-header--agency-internet .ntg-header__search-toggle,
+.ntg-header--agency-internet .ntg-header__panel-close--search {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-toggle:focus,
+.ntg-header--nt-gov-au .ntg-header__search-toggle:focus-visible,
+.ntg-header--agency-internet .ntg-header__search-toggle:focus,
+.ntg-header--agency-internet .ntg-header__search-toggle:focus-visible,
+.ntg-header--nt-gov-au .ntg-header__panel-close--search:focus,
+.ntg-header--nt-gov-au .ntg-header__panel-close--search:focus-visible,
+.ntg-header--agency-internet .ntg-header__panel-close--search:focus,
+.ntg-header--agency-internet .ntg-header__panel-close--search:focus-visible,
+.ntg-header--nt-gov-au .ntg-header__search-button:focus,
+.ntg-header--nt-gov-au .ntg-header__search-button:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+
+.ntg-header--nt-gov-au .ntg-header__bar {
+  min-height: 4.5rem;
+  position: relative;
+}
+
+.ntg-header--nt-gov-au .ntg-header__container,
+.ntg-header--agency-internet .ntg-header__container {
+  height: 4.5rem;
+}
+
+.ntg-header--nt-gov-au .ntg-header__container {
+  padding-block: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-link::before {
+  inset: 0 calc(var(--sp-md) / -2);
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__container {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  padding-block: var(--sp-sm);
+}
+
+.ntg-header.ntg-header--agency-internet .ntg-header__container {
+  align-items: center;
+  flex-direction: row;
+  gap: var(--sp-lg);
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__actions {
+  align-items: stretch;
+  flex-direction: column;
+  width: 100%;
+}
+
+.ntg-header.ntg-header--agency-internet .ntg-header__actions {
+  align-items: center;
+  flex-direction: row;
+  width: auto;
+}
+
+.ntg-header--nt-gov-au .ntg-header__actions {
+  flex: 0 0 auto;
+  gap: var(--sp-xs);
+}
+
+.ntg-header--agency-internet .ntg-header__actions {
+  gap: var(--sp-md);
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__brand-group {
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+}
+
+.ntg-header.ntg-header--agency-internet .ntg-header__brand-group {
+  flex-wrap: nowrap;
+  gap: 0;
+  width: 100%;
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__nav {
+  width: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav {
+  display: none;
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__nav-list {
+  flex-wrap: wrap;
+}
+
+.ntg-header__nav-list {
+  gap: var(--sp-sm) var(--sp-md);
+}
+
+.ntg-header--nt-gov-au .ntg-header__nav-list,
+.ntg-header--agency-internet .ntg-header__nav-list {
+  gap: var(--sp-md);
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__search {
+  flex-basis: auto;
+  max-width: none;
+  width: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search,
+.ntg-header--agency-internet .ntg-header__search {
+  display: none;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search--panel,
+.ntg-header--agency-internet .ntg-header__search--panel {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-toggle,
+.ntg-header--agency-internet .ntg-header__search-toggle {
+  display: inline-flex;
+  height: 72px;
+  width: 50px;
+}
+
+.ntg-header--agency-internet .ntg-header__search-toggle {
+  width: 3.125rem;
+}
+
+.ntg-header--nt-gov-au .ntg-header__menu-toggle {
+  display: inline-flex;
+  height: 48px;
+  width: 48px;
+  margin-left: calc(var(--sp-md) * -1);
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-panel,
+.ntg-header--agency-internet .ntg-header__search-panel {
+  padding: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-panel:not([hidden]),
+.ntg-header--agency-internet .ntg-header__search-panel:not([hidden]) {
+  align-items: center;
+  background: var(--clr-bg-dark);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 0 16px;
+  position: absolute;
+  z-index: 40;
+}
+
+.ntg-header--nt-gov-au
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button,
+.ntg-header--nt-gov-au
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button:hover,
+.ntg-header--nt-gov-au
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button:focus-visible,
+.ntg-header--agency-internet
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button,
+.ntg-header--agency-internet
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button:hover,
+.ntg-header--agency-internet
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-button:focus-visible {
+  background: var(--clr-bg-dark);
+}
+
+.ntg-header--nt-gov-au
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-group--panel,
+.ntg-header--agency-internet
+  .ntg-header__search-panel:not([hidden])
+  .ntg-header__search-group--panel {
+  border: 0;
+  box-sizing: border-box;
+  height: 48px;
+  max-height: 48px;
+  min-height: 48px;
+  outline: 4px solid var(--clr-focus-focus, #ec8c58);
+  outline-offset: 0;
+  overflow: hidden;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-panel-inner,
+.ntg-header--agency-internet .ntg-header__search-panel-inner {
+  align-items: center;
+  box-sizing: border-box;
+  gap: 0;
+  height: 100%;
+  max-width: 543px;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search-group--panel,
+.ntg-header--agency-internet .ntg-header__search-group--panel {
+  border: 0;
+  box-sizing: border-box;
+  height: 48px;
+  max-height: 48px;
+  min-height: 48px;
+  overflow: hidden;
+}
+
+.ntg-header--nt-gov-au
+  .ntg-header__search-group--panel
+  .ntg-header__search-button,
+.ntg-header--agency-internet
+  .ntg-header__search-group--panel
+  .ntg-header__search-button {
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  flex: 0 0 50px;
+  height: 48px;
+  margin: 0;
+  width: 50px;
+}
+
+.ntg-header--nt-gov-au
+  .ntg-header__search-group--panel
+  .ntg-header__search-input,
+.ntg-header--agency-internet
+  .ntg-header__search-group--panel
+  .ntg-header__search-input {
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  height: 48px;
+  margin: 0;
+  max-height: 48px;
+  min-height: 0;
+}
+
+.ntg-header--nt-gov-au .ntg-header__panel-close--search,
+.ntg-header--agency-internet .ntg-header__panel-close--search {
+  flex: 0 0 48px;
+  height: 48px;
+  width: 48px;
+}
+
+.ntg-header--nt-gov-au .ntg-header__search--panel,
+.ntg-header--agency-internet .ntg-header__search--panel {
+  flex: 1 1 auto;
+  max-width: 495px;
+  min-width: 0;
+  width: 100%;
+}
+
+.ntg-header--agency-internet .ntg-header__brand--logo,
+.ntg-header--agency-internet .ntg-header__agency-separator {
+  display: none;
+}
+
+.ntg-header--agency-internet .ntg-header__agency-name {
+  color: var(--clr-text-inverse);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--type-body-default-size);
+  font-weight: var(--type-body-default-weight);
+  letter-spacing: var(--type-body-default-ls);
+  line-clamp: 2;
+  line-height: var(--type-body-default-lh);
+  overflow: hidden;
+}
+
+.ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__agency-name {
+  font-size: var(--type-body-default-bold-size);
+  line-height: var(--type-body-default-bold-lh);
+}
+
+.ntg-header--agency-internet .ntg-header__primary {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ntg-header--nt-gov-au .ntg-header__primary {
+  gap: 8px;
+}
+
+.ntg-header__logo-text {
+  font-size: var(--type-heading-h6-size);
+  line-height: var(--type-heading-h6-lh);
+}
+
+.ntg-header__logo-image {
+  max-height: 2.75rem;
+}
+
+.ntg-header__logo-image--agency {
+  max-height: 2.125rem;
+}
+
+.ntg-header__logo-image--mono {
+  max-height: 2.5rem;
+}
+
+.ntg-header--nt-gov-au .ntg-header__menu-panel:not([hidden]) {
+  display: block;
+  inset: 100% 0 auto 0;
+  min-height: 26rem;
+  position: absolute;
+  z-index: 20;
+}
+
+.ntg-header--nt-gov-au .ntg-header__menu-backdrop {
+  background: rgb(from var(--clr-misc-black) r g b / 0.65);
+  border: 0;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.ntg-header--nt-gov-au .ntg-header__menu-drawer {
+  background: var(--clr-bg-dark);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  min-height: 24rem;
+  padding: var(--sp-md);
+  position: relative;
+  width: 18.438rem;
+  z-index: 1;
+}
+
+.ntg-header--nt-gov-au .ntg-header__menu-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (--mq-tablet) {
+  .ntg-header--nt-gov-au .ntg-header__search-panel-inner,
+  .ntg-header--agency-internet .ntg-header__search-panel-inner {
+    max-width: 735px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search--panel,
+  .ntg-header--agency-internet .ntg-header__search--panel {
+    max-width: none;
+  }
+
+  /* Limit inline search width without constraining the expanded search panel. */
+  .ntg-header:not(.ntg-header--nt-gov-au)
+    .ntg-header__search:not(.ntg-header__search--panel) {
+    max-width: 22rem;
+  }
+}
+
+@media (--mq-desktop) {
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__container {
+    gap: var(--sp-lg);
+    --padding-block: var(--sp-md);
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__brand-group {
+    gap: var(--sp-md);
+  }
+
+  .ntg-header__logo-text {
+    font-size: var(--type-body-default-bold-size);
+    line-height: var(--type-body-default-bold-lh);
+  }
+
+  .ntg-header--agency-internet .ntg-header__agency-name {
+    font-size: var(--type-body-default-size);
+    font-weight: var(--type-body-default-weight);
+    letter-spacing: var(--type-body-default-ls);
+    line-height: var(--type-body-default-lh);
+  }
+
+  .ntg-header__logo-image {
+    max-height: 3.5rem;
+  }
+
+  .ntg-header__logo-image--agency {
+    max-height: 2.5rem;
+  }
+
+  .ntg-header__logo-image--mono {
+    max-height: 3rem;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__menu-toggle,
+  .ntg-header--nt-gov-au .ntg-header__menu-panel:not([hidden]) {
+    display: none;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-toggle,
+  .ntg-header--agency-internet .ntg-header__search-toggle {
+    height: 48px;
+    width: 50px;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__primary {
+    gap: var(--sp-sm);
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__actions {
+    gap: var(--sp-md);
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-panel-inner,
+  .ntg-header--agency-internet .ntg-header__search-panel-inner {
+    height: 72px;
+    max-width: 959px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search--panel,
+  .ntg-header--agency-internet .ntg-header__search--panel {
+    max-width: 911px;
+  }
+}
+
+@media (--mq-desktop-lg) {
+  .ntg-header--agency-internet .ntg-header__bar {
+    min-height: 112px;
+  }
+
+  .ntg-header--agency-internet .ntg-header__container,
+  .ntg-header--agency-internet .ntg-header__search-panel-inner {
+    max-width: 1200px;
+  }
+
+  .ntg-header--agency-internet .ntg-header__container {
+    height: 112px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .ntg-header--agency-internet .ntg-header__primary {
+    flex: 1 1 856px;
+    max-width: 856px;
+    min-height: 61px;
+    min-width: 0;
+  }
+
+  .ntg-header--agency-internet .ntg-header__brand-group {
+    align-items: center;
+    gap: 0;
+    min-height: 61px;
+    width: 100%;
+  }
+
+  .ntg-header--agency-internet .ntg-header__brand--logo {
+    display: inline-flex;
+    flex: 0 0 10.5rem;
+    height: 3.75rem;
+    margin-right: 0.0625rem;
+    padding-right: 1rem;
+    width: 10.5rem;
+  }
+
+  .ntg-header--agency-internet .ntg-header__logo-image--agency,
+  .ntg-header--agency-internet .ntg-header__logo-space {
+    height: 3.75rem;
+    max-height: none;
+    width: 10.5rem;
+  }
+
+  .ntg-header--agency-internet .ntg-header__agency-separator {
+    align-self: center;
+    border-left: var(--border-width-sm) solid rgba(255, 255, 255, 0.8);
+    display: block;
+    flex: 0 0 auto;
+    height: 57.04px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 0;
+  }
+
+  .ntg-header--agency-internet .ntg-header__agency-link {
+    align-items: center;
+    display: flex;
+    flex: 1 1 636.7px;
+    max-width: 636.7px;
+    min-height: 40px;
+    min-width: 0;
+    width: 636.7px;
+  }
+
+  .ntg-header--agency-internet .ntg-header__agency-name {
+    color: var(--clr-text-inverse);
+    display: flex;
+    flex-direction: column;
+    font-family: "Lato", var(--type-font-family-default);
+    font-size: 1.2rem;
+    font-weight: 400;
+    height: 40px;
+    justify-content: center;
+    letter-spacing: 0;
+    line-height: 1.4rem;
+    max-height: 40px;
+    overflow: visible;
+    padding: 0 1rem;
+    width: 100%;
+  }
+
+  .ntg-header--agency-internet .ntg-header__primary {
+    overflow: visible;
+  }
+
+  .ntg-header--agency-internet .ntg-header__actions,
+  .ntg-header--nt-gov-au .ntg-header__actions {
+    gap: var(--sp-lg);
+  }
+
+  .ntg-header--agency-internet .ntg-header__nav,
+  .ntg-header--nt-gov-au .ntg-header__nav {
+    display: block;
+  }
+
+  .ntg-header--agency-internet .ntg-header__nav-list,
+  .ntg-header--nt-gov-au .ntg-header__nav-list,
+  .ntg-header__nav-list {
+    gap: var(--sp-lg);
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__bar {
+    min-height: 5.875rem;
+    position: static;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__container {
+    height: 5.875rem;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__nav-link::before {
+    inset: 0 calc(var(--sp-lg) / -2);
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__container {
+    align-items: center;
+    flex-direction: row;
+    gap: var(--sp-lg);
+    padding-block: var(--sp-md);
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__actions {
+    align-items: center;
+    flex-direction: row;
+    width: auto;
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__brand-group {
+    flex-wrap: nowrap;
+    gap: var(--sp-md);
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__nav {
+    width: auto;
+  }
+
+  .ntg-header:not(.ntg-header--nt-gov-au) .ntg-header__search {
+    display: block;
+    flex-basis: auto;
+    max-width: 22rem;
+    width: 100%;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search {
+    display: block;
+    flex: 0 0 296px;
+    max-width: 296px;
+    min-width: 296px;
+  }
+
+  .ntg-header--agency-internet .ntg-header__search {
+    display: block;
+    flex: 0 0 296px;
+    max-width: 296px;
+    min-width: 296px;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-group,
+  .ntg-header--agency-internet .ntg-header__search-group {
+    box-sizing: border-box;
+    height: 48px;
+    max-height: 48px;
+    min-height: 48px;
+    overflow: hidden;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-input,
+  .ntg-header--agency-internet .ntg-header__search-input {
+    box-sizing: border-box;
+    height: 48px;
+    margin: 0;
+    max-height: 48px;
+    min-height: 0;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-button,
+  .ntg-header--agency-internet .ntg-header__search-button {
+    border: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    flex: 0 0 50px;
+    height: 48px;
+    margin: 0;
+    width: 50px;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__menu-toggle,
+  .ntg-header--nt-gov-au .ntg-header__search-toggle,
+  .ntg-header--agency-internet .ntg-header__search-toggle {
+    display: none;
+  }
+
+  /* Hide expanded search panels when desktop inline search is visible. */
+  .ntg-header--nt-gov-au .ntg-header__search-panel:not([hidden]),
+  .ntg-header--agency-internet .ntg-header__search-panel:not([hidden]),
+  .ntg-header--nt-gov-au .ntg-header__search--panel,
+  .ntg-header--agency-internet .ntg-header__search--panel,
+  .ntg-header--nt-gov-au .ntg-header__menu-panel {
+    display: none;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__search-panel-inner {
+    height: auto;
+    max-width: 1167px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .ntg-header__logo-text {
+    font-size: var(--type-body-default-bold-size);
+    line-height: var(--type-body-default-bold-lh);
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__logo-text {
+    font-size: var(--type-desktop-h2-size, 1.25rem);
+    line-height: var(--type-desktop-h2-lh, 1.2);
+  }
+
+  .ntg-header__logo-image {
+    max-height: 3.5rem;
+  }
+
+  .ntg-header__logo-image--agency {
+    max-height: 2.5rem;
+  }
+
+  .ntg-header__logo-image--mono {
+    max-height: 3rem;
+  }
+
+  .ntg-header--nt-gov-au .ntg-header__primary {
+    gap: var(--sp-sm);
+  }
+}

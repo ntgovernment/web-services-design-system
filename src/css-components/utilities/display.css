@@ -1,0 +1,16 @@
+/**
+ * Display utilities -- Bootstrap-style, generic (no token dependency).
+ *
+ * `!important` is deliberate here, same reasoning as spacing.css: this
+ * project's component CSS (src/dxp/*) is loaded unlayered (plain JS-side
+ * imports in entry.js, no `@layer(...)`), so a normal-priority utility rule
+ * would always lose to it regardless of specificity or import order.
+ */
+
+.d-none { display: none !important; }
+.d-inline { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+.d-block { display: block !important; }
+.d-flex { display: flex !important; }
+.d-inline-flex { display: inline-flex !important; }
+.d-grid { display: grid !important; }

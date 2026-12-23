@@ -1,0 +1,80 @@
+header.intranet-header {
+    --avatar-size: 40px;
+    --avatar-space-inline: calc(var(--avatar-size) + calc(var(--sp-xs) * 2));
+    --nav-font-size: var(--type-button-default-sm-size);
+    --nav-color: white;
+    --nav-link-color: white;
+
+    max-width: calc(var(--content-max-width) + calc(var(--avatar-space-inline) * 2)) !important;
+    font-size: var(--nav-font-size);
+    background: var(--intranet-header-bg, var(--colors-bg-dark-alt, var(--clr-bg-dark-alt, black)));
+    &,
+    > * {
+        outline: 1px solid cyan;
+    }
+
+    nav {
+        display: contents;
+        > ul {
+            --list-gutter: 0;
+            display: flex;
+            gap: var(--sp-xs);
+            list-style-type: none;
+        }
+        li a {
+            --link-color: var(--nav-link-color);
+            --link-hover-color: var(--nav-link-color);
+            --link-visited-color: var(--nav-link-color);
+            --link-focus-background: transparent;
+            --link-focus-decoration-thickness: 0 !important;
+            display: flex;
+            align-items: center;
+            padding: var(--sp-xs);
+            font-size: var(--nav-font-size);
+            text-decoration: none;
+        }
+    }
+
+    .nav-bar-ancillary {
+        font-size: var(--nav-font-size);
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .nav-bar {
+        display: flex;
+        align-items: flex-start;
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            span {
+                display: flex;
+                flex-direction: column;
+                text-transform: uppercase;
+            }
+        }
+        nav {
+            flex: 1;
+            flex-wrap: wrap;
+        }
+        form {
+            flex-shrink: 1;
+            min-width: var(--avatar-space-inline);
+            input {
+                min-width: var(--avatar-size);
+                height: var(--avatar-size);
+                border: 0;
+                border-radius: var(--avatar-size);
+            }
+        }
+        .avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: var(--avatar-size);
+            height: var(--avatar-size);
+        }
+    }
+}

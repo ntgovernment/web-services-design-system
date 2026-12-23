@@ -1,0 +1,95 @@
+/* :not(.button) excludes any <a class="button ..."> the same way :not(.plain)
+   already does -- without it, a:not(.plain)'s higher specificity than bare
+   .button overwrites the --_color/--_background-color custom properties the
+   shared .button primitive relies on, making link-rendered buttons render
+   as plain text links regardless of the .button class being present. */
+a:not(.button),
+a.plain .decorate {
+    /* base vars available */
+    --link-color: var(--clr-link-default);
+    --link-hover-color: var(--clr-link-hover);
+    --link-visited-color: var(--clr-link-visited);
+    --link-focus-background: var(--clr-focus-focus);
+    --link-focus-decoration-thickness: 0.24em;
+    --link-focus-decoration-thickness-cover-offset: calc(calc(var(--link-focus-decoration-thickness) + 0.08em) * -1);
+    
+    --_color: var(--link-color);
+    --_background-color: rgb(from var(--link-focus-background) r g b / 0%);
+    --_text-decoration-thickness: 1px;
+    --_text-decoration-skip-ink: skip;
+    --_timing: var(--timing-fast, .15s);
+    --_easing: ease-in-out;
+}
+a:not(.button).mono,
+.with-mono-links a:not(.button){
+    --link-hover-color: color(from currentColor srgb r g b / .7);
+    --link-visited-color: color(from currentColor srgb r g b / .3);
+    --link-focus-background: color-mix(in oklab, currentColor 15%, var(--link-parent-background, var(--clr-bg-default)));
+}
+
+a:not(.plain):not(.button),
+a.plain .decorate,
+a.mono {
+    color: var(--_color);
+    background: transparent;
+    background-color: var(--_background-color);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--_text-decoration-thickness);
+    text-underline-offset: 2px;
+    text-decoration-color: currentColor;;
+    text-decoration-skip-ink: var(--_text-decoration-skip-ink);
+    transition-duration: var(--_timing);
+    transition-timing-function: var(--_easing);
+    transition-property: color, background-color, text-decoration-thickness;
+}
+
+a.plain {
+    color: currentColor;
+    text-decoration: none;
+    outline: none;
+}
+
+/* a.plain {
+    text-decoration: none;
+    color: currentColor;
+    --link-color: currentColor;
+    --_color: currentColor;
+    --link-hover-color: color(from currentColor srgb r g b / .2);
+    --link-visited-color: color(from currentColor srgb r g b / .3);
+} */
+
+a:not(.button).--hover,
+a:not(.button).--active,
+a:not(.button):active,
+a.plain.--hover .decorate,
+a.plain.--active .decorate,
+a.plain:active .decorate {
+    --_color: var(--link-hover-color);
+}
+@media(hover: hover) {
+    a:not(.plain):not(.button):hover,
+    a.plain:hover .decorate {
+        --_color: var(--link-hover-color);
+    }
+}
+
+a:not(.plain):not(.button):visited,
+a:not(.plain):not(.button).--visited,
+a.plain:visited .decorate,
+a.plain.--visited .decorate{
+    --_color: var(--link-visited-color);
+}
+
+a:not(.plain):not(.button):focus,
+a:not(.plain):not(.button):focus-visible,
+a:not(.plain):not(.button).--focus,
+a.plain:focus .decorate,
+a.plain:focus-visible .decorate,
+a.plain.--focus .decorate {
+    --_color: var(--link-color);
+    --_background-color: var(--link-focus-background);
+    text-decoration: none !important;
+    box-shadow: 0 var(--link-focus-decoration-thickness-cover-offset) var(--link-focus-background), 0 var(--link-focus-decoration-thickness) currentColor;
+    outline: none;
+}
+

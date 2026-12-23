@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "data": {
+    "id": "9002",
+    "type": "page_content",
+    "type_name": "Content Page",
+    "version": "1.0.0",
+    "name": "Placeholder content page",
+    "short_name": "Placeholder content page",
+    "status": { "id": 2, "code": "under_construction", "name": "Under Construction" },
+    "created": { "date": "2026-01-05T09:00:00Z", "user_id": "1" },
+    "updated": { "date": "2026-01-05T09:00:00Z", "user_id": "1" },
+    "published": { "date": null, "user_id": null },
+    "urls": ["https://example.com/placeholder-content-page"],
+    "url": "https://example.com/placeholder-content-page",
+    "attributes": { "name": "Placeholder content page" },
+    "metadata": {},
+    "contents": "",
+    "additional": {},
+    "child_count": 0
+  }
+}

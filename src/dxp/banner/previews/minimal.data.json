@@ -1,0 +1,7 @@
+{
+  "variant": "secondary",
+  "title": "Page title",
+  "description": "Optional short description of the page goal",
+  "links": [],
+  "visibilityOptions": { "showDecorative": false }
+}
